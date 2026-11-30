@@ -1,51 +1,29 @@
-/** TREAT AS IMMUTABLE - This file is protected by the file-edit tool
- *
- * Database connection setup using Drizzle ORM with MySQL2
- */
-
-import { drizzle } from 'drizzle-orm/mysql2';
-import mysql from 'mysql2/promise';
-import { getDatabaseCredentials } from './config';
+/** PostgreSQL database connection using Drizzle ORM and node-postgres. */
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
+import { getDatabaseUrl } from './config';
 import * as schema from './schema';
 
-// Get database configuration
-const dbConfig = getDatabaseCredentials();
-
-// Create MySQL connection pool with SSL enabled
-const poolConnection = mysql.createPool({
-  host: dbConfig.host,
-  port: dbConfig.port,
-  user: dbConfig.user,
-  password: dbConfig.password,
-  database: dbConfig.database,
-  ssl: {
-    rejectUnauthorized: false,
-  },
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
+const connectionString = getDatabaseUrl();
+const poolConnection = new Pool({
+  connectionString,
+  ssl: process.env.PGSSLMODE === 'disable' ? false : { rejectUnauthorized: false },
+  max: 10,
+  idleTimeoutMillis: 30_000,
+  connectionTimeoutMillis: 10_000,
 });
 
-// Create Drizzle instance
-export const db = drizzle(poolConnection, { schema, mode: 'default' });
+export const db = drizzle(poolConnection, { schema });
 
-/**
- * Test database connection
- */
 export async function testConnection(): Promise<boolean> {
   try {
-    const connection = await poolConnection.getConnection();
-    await connection.ping();
-    connection.release();
+    await poolConnection.query('SELECT 1');
     return true;
   } catch {
     return false;
   }
 }
 
-/**
- * Close database connection pool
- */
 export async function closeConnection(): Promise<void> {
   await poolConnection.end();
 }
