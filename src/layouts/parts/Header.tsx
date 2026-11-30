@@ -28,7 +28,7 @@ export default function Header() {
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
             <img
-              src="/airo-assets/images/logo/horizontal/dark"
+              src="/bank-of-world-logo.svg"
               alt="Bank of World"
               className="block h-auto max-h-10 md:max-h-12 w-auto max-w-[200px] object-contain self-center"
             />

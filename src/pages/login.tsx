@@ -47,7 +47,7 @@ export default function LoginPage() {
           className="w-full max-w-md">
           <div className="text-center mb-8">
             <Link to="/" className="inline-block mb-6">
-              <img src="/airo-assets/images/logo/horizontal" alt="Bank of World" className="h-auto max-h-10 w-auto max-w-[180px] object-contain mx-auto" />
+              <img src="/bank-of-world-logo.svg" alt="Bank of World" className="h-auto max-h-10 w-auto max-w-[180px] object-contain mx-auto" />
             </Link>
             <h1 className="text-2xl font-bold mb-2" style={{ fontFamily: 'var(--font-heading)', color: 'hsl(var(--primary))' }}><span>{login.headline}</span></h1>
             <p className="text-sm" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}><span>{login.subheadline}</span></p>

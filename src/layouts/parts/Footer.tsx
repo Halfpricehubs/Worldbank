@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-5">
               <img
-                src="/airo-assets/images/logo/horizontal/dark"
+                src="/bank-of-world-logo.svg"
                 alt="Bank of World"
                 className="block h-auto max-h-10 w-auto max-w-[180px] object-contain"
               />
