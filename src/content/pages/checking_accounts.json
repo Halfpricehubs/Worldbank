@@ -1,0 +1,36 @@
+{
+  "hero": {
+    "eyebrow": "Checking Accounts",
+    "headline": "Everyday Checking, Built for You",
+    "description": "A Bank of World checking account gives you convenient access to your money with no hidden fees, online bill pay and a debit card included."
+  },
+  "account_types": [
+    {
+      "id": "a1",
+      "name": "Personal Checking",
+      "description": "Ideal for everyday spending and bill payments. Includes a debit card, online banking and mobile access.",
+      "features": [
+        "No monthly maintenance fee",
+        "Debit card included",
+        "Online bill pay",
+        "Mobile check deposit",
+        "24/7 digital access"
+      ]
+    },
+    {
+      "id": "a2",
+      "name": "Business Checking",
+      "description": "Designed for businesses that need to manage higher transaction volumes and multiple authorized users.",
+      "features": [
+        "Multiple authorized users",
+        "Business debit cards",
+        "Batch payment processing",
+        "Detailed transaction reports",
+        "Dedicated business support"
+      ]
+    }
+  ],
+  "cta_headline": "Open Your Checking Account",
+  "cta_description": "The application takes 10–15 minutes. You will need a valid government-issued ID and your Social Security Number.",
+  "cta_button": "Open a Checking Account"
+}

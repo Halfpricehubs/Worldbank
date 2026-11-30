@@ -1,0 +1,18 @@
+{
+  "heading": "Transfer Money",
+  "subheading": "Move funds between your Bank of World accounts instantly",
+  "fromLabel": "From Account",
+  "toLabel": "To Account",
+  "amountLabel": "Amount",
+  "amountPlaceholder": "0.00",
+  "memoLabel": "Memo (optional)",
+  "memoPlaceholder": "What's this transfer for?",
+  "submitLabel": "Review Transfer",
+  "confirmHeading": "Confirm Transfer",
+  "confirmLabel": "Confirm & Transfer",
+  "cancelLabel": "Cancel",
+  "successHeading": "Transfer Successful!",
+  "successMessage": "Your funds have been transferred successfully.",
+  "newTransferLabel": "Make Another Transfer",
+  "recentHeading": "Recent Transfers"
+}

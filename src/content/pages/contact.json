@@ -1,0 +1,13 @@
+{
+  "hero": {
+    "eyebrow": "Contact Us",
+    "headline": "We Are Here to Help",
+    "description": "Our customer support team is available Monday through Friday and Saturday to assist you with any questions about your account or our services."
+  },
+  "email": "support@bankof.world",
+  "phone": "+1 613-222-6323",
+  "hours_weekday": "Monday – Friday: 8:00 AM – 8:00 PM EST",
+  "hours_weekend": "Saturday: 9:00 AM – 5:00 PM EST",
+  "form_headline": "Send Us a Message",
+  "form_description": "Fill out the form below and a member of our support team will respond within one business day."
+}

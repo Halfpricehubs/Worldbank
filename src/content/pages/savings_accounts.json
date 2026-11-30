@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "eyebrow": "Savings Accounts",
+    "headline": "Grow Your Savings with Confidence",
+    "description": "Put your money to work with a Bank of World savings account. Competitive rates, no minimum balance requirements and full digital access."
+  },
+  "benefits": [
+    {
+      "id": "b1",
+      "title": "Competitive Interest Rates",
+      "description": "Earn more on your deposits with rates designed to help your savings grow faster."
+    },
+    {
+      "id": "b2",
+      "title": "No Minimum Balance",
+      "description": "Start saving with any amount. There is no minimum balance requirement to open or maintain your account."
+    },
+    {
+      "id": "b3",
+      "title": "Flexible Access",
+      "description": "Access your savings anytime through online banking, mobile app or by transfer to your linked checking account."
+    },
+    {
+      "id": "b4",
+      "title": "Automatic Savings",
+      "description": "Set up recurring transfers from your checking account to build your savings automatically each month."
+    }
+  ],
+  "cta_headline": "Start Saving Today",
+  "cta_description": "Open a savings account in minutes. No minimum deposit required to get started.",
+  "cta_button": "Open a Savings Account"
+}

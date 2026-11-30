@@ -1,0 +1,8 @@
+{
+  "section_accounts": "My Accounts",
+  "section_quick_actions": "Quick Actions",
+  "section_transactions": "Recent Transactions",
+  "show_all": "Show all",
+  "sign_out": "Sign Out",
+  "error_message": "Unable to load your account data. Please refresh or contact support."
+}

@@ -1,0 +1,11 @@
+{
+  "heading": "Statements",
+  "subheading": "Download your monthly account statements and export transactions",
+  "downloadLabel": "Download PDF",
+  "exportHeading": "Export Transactions",
+  "exportDescription": "Download a CSV of all transactions for any date range",
+  "exportLabel": "Export CSV",
+  "fromDateLabel": "From",
+  "toDateLabel": "To",
+  "noStatementsLabel": "No statements available yet."
+}

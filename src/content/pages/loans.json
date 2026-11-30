@@ -1,0 +1,45 @@
+{
+  "hero": {
+    "eyebrow": "Loans",
+    "headline": "Financing Solutions for Every Need",
+    "description": "Whether you need a personal loan, business financing or a line of credit, Bank of World offers flexible loan products with competitive rates and straightforward terms."
+  },
+  "loan_types": [
+    {
+      "id": "l1",
+      "name": "Personal Loans",
+      "description": "Flexible personal loans for major purchases, debt consolidation or unexpected expenses.",
+      "features": [
+        "Competitive fixed rates",
+        "Flexible repayment terms",
+        "No prepayment penalties",
+        "Fast approval process"
+      ]
+    },
+    {
+      "id": "l2",
+      "name": "Business Loans",
+      "description": "Financing solutions to support business growth, equipment purchases or working capital needs.",
+      "features": [
+        "Tailored repayment schedules",
+        "Competitive business rates",
+        "Dedicated loan officer",
+        "Multiple financing options"
+      ]
+    },
+    {
+      "id": "l3",
+      "name": "Lines of Credit",
+      "description": "Access funds when you need them with a revolving line of credit for personal or business use.",
+      "features": [
+        "Draw funds as needed",
+        "Only pay interest on what you use",
+        "Revolving credit facility",
+        "Flexible repayment"
+      ]
+    }
+  ],
+  "cta_headline": "Apply for a Loan",
+  "cta_description": "Our loan application process is straightforward. A loan officer will review your application and be in touch within 2 business days.",
+  "cta_button": "Apply Now"
+}

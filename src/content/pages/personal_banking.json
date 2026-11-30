@@ -1,0 +1,83 @@
+{
+  "hero": {
+    "eyebrow": "Personal Banking",
+    "headline": "Banking Built for Your Everyday Life",
+    "description": "From checking and savings accounts to debit cards and money transfers, Bank of World provides the personal banking services you need to manage your finances with confidence.",
+    "primary_cta": "Open an Account",
+    "secondary_cta": "Explore Products"
+  },
+  "products": [
+    {
+      "id": "p1",
+      "eyebrow": "Everyday Banking",
+      "title": "Checking Accounts",
+      "description": "No hidden fees, online bill pay, and a debit card included. Manage your day-to-day finances with a checking account designed for real life.",
+      "link_label": "Learn More",
+      "link_href": "/checking-accounts"
+    },
+    {
+      "id": "p2",
+      "eyebrow": "Grow Your Savings",
+      "title": "Savings Accounts",
+      "description": "Competitive interest rates and no minimum balance requirements. Start saving toward your goals — big or small — with a Bank of World savings account.",
+      "link_label": "Learn More",
+      "link_href": "/savings-accounts"
+    },
+    {
+      "id": "p3",
+      "eyebrow": "Spend Anywhere",
+      "title": "Debit Cards",
+      "description": "Accepted worldwide with instant freeze, spending controls, and real-time transaction alerts. Your money, always in your hands.",
+      "link_label": "Learn More",
+      "link_href": "/debit-cards"
+    },
+    {
+      "id": "p4",
+      "eyebrow": "Send Money",
+      "title": "Money Transfers",
+      "description": "Send funds domestically and internationally with transparent fees and real-time tracking. Fast, secure, and simple.",
+      "link_label": "Learn More",
+      "link_href": "/money-transfers"
+    },
+    {
+      "id": "p5",
+      "eyebrow": "Borrow Smart",
+      "title": "Personal Loans",
+      "description": "Flexible personal loan options with competitive rates and straightforward terms. Whether it's a home project or an unexpected expense, we've got you covered.",
+      "link_label": "Learn More",
+      "link_href": "/loans"
+    }
+  ],
+  "benefits_eyebrow": "Why Choose Us",
+  "benefits_headline": "Banking That Works for You",
+  "benefits_description": "We built Bank of World around one idea: your financial life should be simple, transparent, and fully in your control.",
+  "benefits": [
+    {
+      "id": "b1",
+      "title": "No Hidden Fees",
+      "description": "Every fee is disclosed upfront. No surprises on your statement, ever."
+    },
+    {
+      "id": "b2",
+      "title": "24/7 Digital Access",
+      "description": "Manage accounts, pay bills, and transfer funds any time from any device."
+    },
+    {
+      "id": "b3",
+      "title": "Bank-Grade Security",
+      "description": "256-bit encryption, multi-factor authentication, and real-time fraud monitoring."
+    },
+    {
+      "id": "b4",
+      "title": "Dedicated Support",
+      "description": "Reach a real person Monday through Saturday — by phone or email."
+    }
+  ],
+  "photo_eyebrow": "Designed for Real Life",
+  "photo_headline": "Everything You Need, All in One Place",
+  "photo_description": "Bank of World brings together checking, savings, debit, transfers, and loans under one roof — so you spend less time managing accounts and more time living your life.",
+  "photo_cta": "Open an Account",
+  "cta_headline": "Ready to Get Started?",
+  "cta_description": "Opening a personal account takes just 10–15 minutes. Have your government-issued ID and Social Security Number ready.",
+  "cta_button": "Open a Personal Account"
+}

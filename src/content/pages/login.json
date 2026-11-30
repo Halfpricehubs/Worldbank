@@ -1,0 +1,11 @@
+{
+  "headline": "Sign In to Online Banking",
+  "subheadline": "Enter your credentials to access your account",
+  "username_label": "Username or Account Number",
+  "password_label": "Password",
+  "submit_button": "SIGN IN",
+  "no_account_text": "Don't have an account?",
+  "open_account_link": "Open an Account",
+  "help_text": "Need help?",
+  "contact_link": "Contact Support"
+}

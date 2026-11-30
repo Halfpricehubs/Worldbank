@@ -1,0 +1,11 @@
+{
+  "heading": "Messages",
+  "subheading": "Contact form submissions from customers and prospects",
+  "searchPlaceholder": "Search messages…",
+  "noResults": "No messages found.",
+  "detailTitle": "Message Detail",
+  "fromLabel": "From",
+  "subjectLabel": "Subject",
+  "receivedLabel": "Received",
+  "messageLabel": "Message"
+}

@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "eyebrow": "Money Transfers",
+    "headline": "Send Money Anywhere in the World",
+    "description": "Fast, reliable domestic and international money transfers with competitive exchange rates, transparent fees and real-time tracking."
+  },
+  "transfer_types": [
+    {
+      "id": "t1",
+      "name": "Domestic Transfers",
+      "description": "Send money instantly between Bank of World accounts or to any US bank account via ACH transfer.",
+      "details": [
+        "Same-day transfers between BOW accounts",
+        "ACH transfers to external US banks",
+        "No transfer fees between BOW accounts"
+      ]
+    },
+    {
+      "id": "t2",
+      "name": "International Wire Transfers",
+      "description": "Send money to over 40 countries with competitive exchange rates and full fee transparency before you send.",
+      "details": [
+        "40+ supported countries",
+        "Competitive exchange rates",
+        "Real-time transfer tracking",
+        "Transparent fee disclosure"
+      ]
+    }
+  ],
+  "cta_headline": "Start Transferring Money",
+  "cta_description": "Log in to your online banking dashboard to initiate a transfer, or open an account to get started.",
+  "cta_button": "Log In to Transfer"
+}

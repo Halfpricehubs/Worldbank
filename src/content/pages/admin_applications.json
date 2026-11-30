@@ -1,0 +1,10 @@
+{
+  "heading": "Account Applications",
+  "subheading": "Review and manage incoming account applications",
+  "searchPlaceholder": "Search by name, email, or ID…",
+  "noResults": "No applications found.",
+  "detailTitle": "Application Detail",
+  "closeLabel": "Close",
+  "approveLabel": "Approve",
+  "rejectLabel": "Reject"
+}

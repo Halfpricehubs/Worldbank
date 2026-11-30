@@ -1,0 +1,69 @@
+import type { Request, Response } from 'express';
+import { db } from '../../db/client.js';
+import { customers, bankAccounts, transactions } from '../../db/schema.js';
+import { eq } from 'drizzle-orm';
+import { getAuth } from '../../../lib/auth/auth.js';
+
+export default async function handler(req: Request, res: Response) {
+  // Verify session
+  let userId: string | null = null;
+  try {
+    const session = await getAuth().api.getSession({ headers: req.headers as Record<string, string> });
+    userId = session?.user?.id ?? null;
+  } catch {
+    // auth not ready
+  }
+
+  if (!userId) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const [customer] = await db.select().from(customers).where(eq(customers.id, userId)).limit(1);
+  if (!customer) {
+    return res.status(404).json({ error: 'Customer profile not found.' });
+  }
+
+  const accts = await db.select().from(bankAccounts).where(eq(bankAccounts.customerId, userId));
+
+  // Fetch transactions for all accounts
+  const txnsByAccount: typeof transactions.$inferSelect[] = [];
+  for (const acct of accts) {
+    const rows = await db.select().from(transactions)
+      .where(eq(transactions.accountId, acct.id))
+      .limit(200);
+    txnsByAccount.push(...rows);
+  }
+
+  // Sort by date desc
+  txnsByAccount.sort((a, b) => b.date.localeCompare(a.date));
+
+  res.json({
+    ok: true,
+    customer: {
+      id: customer.id,
+      firstName: customer.firstName,
+      lastName: customer.lastName,
+      email: customer.email,
+      memberSince: customer.memberSince,
+      accounts: accts.map((a) => ({
+        id: a.id,
+        type: a.type,
+        label: a.label,
+        accountNumber: a.accountNumber,
+        currency: a.currency ?? 'USD',
+        balance: parseFloat(String(a.balance)),
+        availableBalance: parseFloat(String(a.availableBalance)),
+        interestRate: a.interestRate ? parseFloat(String(a.interestRate)) : undefined,
+      })),
+      transactions: txnsByAccount.map((t) => ({
+        id: t.txnId,
+        date: t.date,
+        description: t.description,
+        amount: parseFloat(String(t.amount)),
+        currency: t.currency ?? 'USD',
+        category: t.category,
+        accountId: t.accountId,
+      })),
+    },
+  });
+}

@@ -1,0 +1,171 @@
+{
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png",
+    "searchQuery": "horizontal",
+    "alternatives": [
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/18c8f51e-9a31-49e7-a60d-7308d692e281/transparent-4345f50e-ff56-4a4c-8095-ea84e7439546/logo-logo.png"
+    ],
+    "logoSourceMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png": {
+        "sessionId": "76123403-e3a5-43d5-9620-61fe74c35704",
+        "logoId": "98e61046-02aa-4c53-abfc-e56133485005",
+        "groupId": "e8a565a3-b9f5-451c-a9ba-a08deb4d1a3d"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/18c8f51e-9a31-49e7-a60d-7308d692e281/transparent-4345f50e-ff56-4a4c-8095-ea84e7439546/logo-logo.png": {
+        "sessionId": "18c8f51e-9a31-49e7-a60d-7308d692e281",
+        "logoId": "4345f50e-ff56-4a4c-8095-ea84e7439546",
+        "groupId": "e8a565a3-b9f5-451c-a9ba-a08deb4d1a3d"
+      }
+    },
+    "logoGroupId": "e8a565a3-b9f5-451c-a9ba-a08deb4d1a3d",
+    "solidUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-original-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/18c8f51e-9a31-49e7-a60d-7308d692e281/transparent-4345f50e-ff56-4a4c-8095-ea84e7439546/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/18c8f51e-9a31-49e7-a60d-7308d692e281/original-4345f50e-ff56-4a4c-8095-ea84e7439546/logo-logo.png"
+    },
+    "mockupUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+    },
+    "landscapeMockupUrlMap": {},
+    "productMockupsMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-mockup-mug-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-mockup-card-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-mockup-tshirt-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-mockup-box-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+        }
+      ]
+    },
+    "productMockups": [
+      {
+        "type": "mug",
+        "label": "Mug",
+        "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-mockup-mug-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+      },
+      {
+        "type": "card",
+        "label": "Business Card",
+        "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-mockup-card-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+      },
+      {
+        "type": "tshirt",
+        "label": "T-Shirt",
+        "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-mockup-tshirt-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+      },
+      {
+        "type": "box",
+        "label": "Packaging",
+        "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-mockup-box-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+      }
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-02T18:35:52.749Z",
+    "lastUpdated": "2026-11-02T18:36:23.899Z",
+    "surfaceMode": "light",
+    "generatedForSurfaceColor": "#ffffff",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png",
+    "lightSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/18c8f51e-9a31-49e7-a60d-7308d692e281/transparent-4345f50e-ff56-4a4c-8095-ea84e7439546/logo-logo.png"
+  },
+  "pages/home/personal-banking": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2262233652",
+    "searchQuery": "professional woman banking financial services consultation",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2211993896",
+      "https://img1.wsimg.com/isteam/getty/2229986858"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-02T18:35:54.534Z",
+    "lastUpdated": "2026-11-02T18:35:54.534Z",
+    "gettyId": "2262233652",
+    "alternativeGettyIds": [
+      "2211993896",
+      "2229986858"
+    ]
+  },
+  "pages/home/business-banking": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2166832912",
+    "searchQuery": "business professionals meeting financial planning office",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2220215501",
+      "https://img1.wsimg.com/isteam/getty/1729797005"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-02T18:35:55.467Z",
+    "lastUpdated": "2026-11-02T18:35:55.467Z",
+    "gettyId": "2166832912",
+    "alternativeGettyIds": [
+      "2220215501",
+      "1729797005"
+    ]
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/90837b1a-3ecd-42e3-bbe3-078126b80216/favicon-transparent-7d58aa1c-aa49-4da7-940f-a13a8d6fee68/logo-logo.png",
+    "searchQuery": "favicon",
+    "alternatives": [],
+    "logoSourceMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/90837b1a-3ecd-42e3-bbe3-078126b80216/favicon-transparent-7d58aa1c-aa49-4da7-940f-a13a8d6fee68/logo-logo.png": {
+        "sessionId": "90837b1a-3ecd-42e3-bbe3-078126b80216",
+        "logoId": "7d58aa1c-aa49-4da7-940f-a13a8d6fee68",
+        "groupId": "e8a565a3-b9f5-451c-a9ba-a08deb4d1a3d"
+      }
+    },
+    "logoGroupId": "e8a565a3-b9f5-451c-a9ba-a08deb4d1a3d",
+    "solidUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/90837b1a-3ecd-42e3-bbe3-078126b80216/favicon-transparent-7d58aa1c-aa49-4da7-940f-a13a8d6fee68/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/90837b1a-3ecd-42e3-bbe3-078126b80216/favicon-original-7d58aa1c-aa49-4da7-940f-a13a8d6fee68/logo-logo.png"
+    },
+    "userModified": false,
+    "createdAt": "2026-11-02T18:36:06.383Z",
+    "lastUpdated": "2026-11-02T18:36:20.394Z",
+    "surfaceMode": "dark",
+    "generatedForSurfaceColor": "#0a1f44",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/90837b1a-3ecd-42e3-bbe3-078126b80216/favicon-transparent-7d58aa1c-aa49-4da7-940f-a13a8d6fee68/logo-logo.png"
+  },
+  "pages/personal-banking/hero": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2197540683",
+    "searchQuery": "professional person using mobile banking app smiling",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2244145658",
+      "https://img1.wsimg.com/isteam/getty/1445983308",
+      "https://img1.wsimg.com/isteam/getty/2241463092",
+      "https://img1.wsimg.com/isteam/getty/1587603736"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-02T19:02:34.507Z",
+    "lastUpdated": "2026-11-02T19:02:34.507Z",
+    "gettyId": "2197540683",
+    "alternativeGettyIds": [
+      "2244145658",
+      "1445983308",
+      "2241463092",
+      "1587603736"
+    ]
+  }
+}

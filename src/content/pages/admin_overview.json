@@ -1,0 +1,21 @@
+{
+  "heading": "Overview",
+  "subheading": "Monday, November 2, 2026",
+  "stats": {
+    "depositsLabel": "Total Deposits Under Management",
+    "depositsSub": "Across all customer accounts",
+    "customersLabel": "Total Customers",
+    "customersSub": "Active account holders",
+    "applicationsLabel": "Total Applications",
+    "messagesLabel": "Unread Messages",
+    "pendingLabel": "Pending Applications",
+    "pendingSub": "Awaiting approval",
+    "approvalLabel": "Approval Rate",
+    "approvalValue": "67%",
+    "approvalSub": "Last 30 days",
+    "applicationsSub": "submitted applications"
+  },
+  "recentApplicationsTitle": "Recent Applications",
+  "recentMessagesTitle": "Recent Messages",
+  "viewAllLabel": "View all"
+}

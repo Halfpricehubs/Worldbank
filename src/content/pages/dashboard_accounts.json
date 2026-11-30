@@ -1,0 +1,12 @@
+{
+  "heading": "My Accounts",
+  "subheading": "View balances, details, and transaction history for all your accounts",
+  "allTransactionsLabel": "All Transactions",
+  "noTransactionsLabel": "No transactions for this account yet.",
+  "accountNumberLabel": "Account Number",
+  "routingNumberLabel": "Routing Number",
+  "routingNumber": "021000021",
+  "openedLabel": "Opened",
+  "typeLabel": "Account Type",
+  "apyLabel": "APY"
+}

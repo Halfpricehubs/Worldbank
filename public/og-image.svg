@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0A1F44"/>
+  <rect x="0" y="580" width="1200" height="4" fill="#C9A84C"/>
+  <!-- Gold accent circle -->
+  <circle cx="950" cy="200" r="280" fill="#C9A84C" opacity="0.06"/>
+  <!-- Logo text -->
+  <text x="80" y="260" font-family="Georgia, serif" font-size="72" font-weight="700" fill="#FFFFFF" letter-spacing="-1">Bank of World</text>
+  <!-- Tagline -->
+  <text x="82" y="320" font-family="Arial, sans-serif" font-size="28" fill="#C9A84C" letter-spacing="4">BANKING WITHOUT BOUNDARIES</text>
+  <!-- Divider -->
+  <rect x="80" y="360" width="120" height="3" fill="#C9A84C"/>
+  <!-- Description -->
+  <text x="80" y="420" font-family="Arial, sans-serif" font-size="22" fill="rgba(255,255,255,0.75)">Personal &amp; Business Banking · Checking · Savings</text>
+  <text x="80" y="455" font-family="Arial, sans-serif" font-size="22" fill="rgba(255,255,255,0.75)">Debit Cards · Loans · Money Transfers</text>
+  <!-- URL -->
+  <text x="80" y="540" font-family="Arial, sans-serif" font-size="20" fill="rgba(255,255,255,0.45)">bankof.world</text>
+</svg>

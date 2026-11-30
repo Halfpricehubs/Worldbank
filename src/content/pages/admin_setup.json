@@ -1,0 +1,11 @@
+{
+  "heading": "Admin Setup",
+  "subheading": "Create the first administrator account. This page locks after setup.",
+  "nameLabel": "Full Name",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "confirmLabel": "Confirm Password",
+  "submitLabel": "Create Admin Account",
+  "loadingLabel": "Creating Admin…",
+  "successCta": "Go to Admin Login"
+}

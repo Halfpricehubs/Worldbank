@@ -1,0 +1,52 @@
+{
+  "hero": {
+    "eyebrow": "About Us",
+    "headline": "Banking Without Boundaries",
+    "description": "Bank of World was founded on a simple belief: that everyone deserves access to modern, secure and convenient banking services — regardless of where they live."
+  },
+  "mission": "Our mission is to remove the barriers that have traditionally made banking inaccessible — geographic, technological and financial — and replace them with a platform that is open, transparent and built around the needs of real people.",
+  "values": [
+    {
+      "id": "v1",
+      "title": "Accessibility",
+      "description": "We believe banking should be available to everyone, everywhere. Our digital-first platform removes geographic and logistical barriers."
+    },
+    {
+      "id": "v2",
+      "title": "Transparency",
+      "description": "No hidden fees, no fine print surprises. We communicate clearly about costs, terms and how your money is managed."
+    },
+    {
+      "id": "v3",
+      "title": "Security",
+      "description": "Your funds and personal information are protected by industry-leading security measures at every level of our platform."
+    },
+    {
+      "id": "v4",
+      "title": "Service",
+      "description": "Real people are available to help. Our support team is committed to resolving your questions quickly and thoroughly."
+    }
+  ],
+  "stats": [
+    {
+      "id": "s1",
+      "value": "250,000+",
+      "label": "Customers Served"
+    },
+    {
+      "id": "s2",
+      "value": "40+",
+      "label": "Countries Supported"
+    },
+    {
+      "id": "s3",
+      "value": "10+",
+      "label": "Years of Service"
+    },
+    {
+      "id": "s4",
+      "value": "5M+",
+      "label": "Transactions Processed"
+    }
+  ]
+}

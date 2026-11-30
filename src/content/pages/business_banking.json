@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "eyebrow": "Business Banking",
+    "headline": "Financial Solutions for Your Business",
+    "description": "Dedicated banking services designed to support your business operations, manage cash flow and help your organization grow with confidence."
+  },
+  "features": [
+    {
+      "id": "f1",
+      "title": "Business Checking Accounts",
+      "description": "Separate your business finances with a dedicated checking account designed for organizations of every size."
+    },
+    {
+      "id": "f2",
+      "title": "Business Savings Accounts",
+      "description": "Earn competitive interest on your business reserves with flexible access and no minimum balance."
+    },
+    {
+      "id": "f3",
+      "title": "Business Debit Cards",
+      "description": "Issue cards to authorized team members with individual spending limits and real-time transaction monitoring."
+    },
+    {
+      "id": "f4",
+      "title": "Payment Management",
+      "description": "Streamline accounts payable and receivable with integrated payment tools and batch transfer capabilities."
+    },
+    {
+      "id": "f5",
+      "title": "Business Account Management",
+      "description": "Full online access to manage multiple accounts, view statements and control user permissions."
+    },
+    {
+      "id": "f6",
+      "title": "Financial Reporting",
+      "description": "Detailed transaction reports and account statements to support your bookkeeping and tax preparation."
+    }
+  ],
+  "cta_headline": "Open a Business Account Today",
+  "cta_description": "Setting up a business account requires your business registration documents, EIN and authorized signatory identification.",
+  "cta_button": "Open a Business Account"
+}

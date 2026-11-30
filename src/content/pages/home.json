@@ -1,0 +1,142 @@
+{
+  "hero": {
+    "headline": "YOUR MONEY. YOUR WORLD. YOUR BANKING.",
+    "subheadline": "Experience a modern approach to banking with convenient digital access, secure financial management and banking services designed around your everyday needs.",
+    "cta_primary": "OPEN AN ACCOUNT",
+    "cta_secondary": "ONLINE BANKING"
+  },
+  "services": [
+    {
+      "id": "s1",
+      "title": "Personal Banking",
+      "description": "Everyday banking services built around your life — checking, savings, debit cards and convenient account management."
+    },
+    {
+      "id": "s2",
+      "title": "Business Banking",
+      "description": "Comprehensive banking solutions for businesses, entrepreneurs and organizations of every size."
+    },
+    {
+      "id": "s3",
+      "title": "Digital Banking",
+      "description": "Secure 24/7 access to your accounts, real-time transaction monitoring and full account management from any device."
+    },
+    {
+      "id": "s4",
+      "title": "Money Transfers",
+      "description": "Fast, reliable domestic and international money transfers with competitive rates and transparent fees."
+    }
+  ],
+  "personal_banking": {
+    "headline": "Banking Built for Your Everyday Life",
+    "description": "From your first checking account to long-term savings goals, Bank of World provides the tools and services you need to manage your finances with confidence.",
+    "features": [
+      "Personal Checking Accounts",
+      "Personal Savings Accounts",
+      "Online & Mobile Banking",
+      "Debit Card Management",
+      "Bill Payment Services",
+      "Monthly Statements"
+    ],
+    "cta": "Explore Personal Banking"
+  },
+  "business_banking": {
+    "headline": "Financial Solutions for Your Business",
+    "description": "Dedicated business banking services designed to support your operations, manage cash flow and help your organization grow with confidence.",
+    "features": [
+      "Business Checking Accounts",
+      "Business Savings Accounts",
+      "Business Account Management",
+      "Business Debit Cards",
+      "Payment Management",
+      "Financial Reporting"
+    ],
+    "cta": "Explore Business Banking"
+  },
+  "digital_section": {
+    "headline": "Bank Anywhere. Anytime.",
+    "description": "Our secure digital banking platform gives you full control of your finances — from account management to transfers — 24 hours a day, 7 days a week."
+  },
+  "security": {
+    "headline": "Your Security Is Our Priority",
+    "description": "We employ industry-standard security measures to protect your accounts and personal information at every level.",
+    "pillars": [
+      {
+        "id": "sec1",
+        "title": "256-bit Encryption",
+        "description": "All data transmitted through our platform is protected with AES-256 encryption, the same standard used by leading financial institutions."
+      },
+      {
+        "id": "sec2",
+        "title": "Multi-Factor Authentication",
+        "description": "An additional layer of identity verification is required at login to ensure only authorized users can access your account."
+      },
+      {
+        "id": "sec3",
+        "title": "24/7 Fraud Monitoring",
+        "description": "Our systems continuously monitor account activity for unusual patterns and alert you immediately to any suspicious transactions."
+      }
+    ]
+  },
+  "stats": [
+    {
+      "id": "st1",
+      "value": "250,000+",
+      "label": "Customers Served"
+    },
+    {
+      "id": "st2",
+      "value": "40+",
+      "label": "Countries Supported"
+    },
+    {
+      "id": "st3",
+      "value": "10+",
+      "label": "Years of Service"
+    },
+    {
+      "id": "st4",
+      "value": "5M+",
+      "label": "Transactions Processed"
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq1",
+      "question": "How do I open an account?",
+      "answer": "You can open an account entirely online. Click 'Open an Account', complete the registration form with your personal information, verify your identity and create your secure login credentials. The process typically takes 10–15 minutes."
+    },
+    {
+      "id": "faq2",
+      "question": "What documents are required?",
+      "answer": "To open an account, you will need a valid government-issued photo ID (such as a passport or driver's license), your Social Security Number or Tax Identification Number, and proof of your current residential address."
+    },
+    {
+      "id": "faq3",
+      "question": "How do I make a deposit?",
+      "answer": "Once your account is active, you can make deposits via direct deposit, wire transfer or electronic funds transfer from another bank account. Specific deposit instructions will be provided in your account dashboard."
+    },
+    {
+      "id": "faq4",
+      "question": "How do I transfer money?",
+      "answer": "Log in to your online banking dashboard and select 'Transfer Money' from the quick actions menu. You can initiate domestic transfers between accounts or international wire transfers to supported countries."
+    },
+    {
+      "id": "faq5",
+      "question": "Is my money secure?",
+      "answer": "We take the security of your funds and personal information seriously. Our platform uses 256-bit encryption, multi-factor authentication and continuous fraud monitoring to protect your account at all times."
+    },
+    {
+      "id": "faq6",
+      "question": "How do I contact customer support?",
+      "answer": "Our support team is available by email at support@bankof.world or by telephone at +1 613-222-6323. Support hours are Monday through Friday, 8:00 AM to 8:00 PM EST, and Saturday, 9:00 AM to 5:00 PM EST."
+    }
+  ],
+  "contact": {
+    "headline": "We Are Here to Help",
+    "description": "Our customer support team is ready to assist you with any questions about your account or our services.",
+    "email": "support@bankof.world",
+    "phone": "+1 613-222-6323",
+    "hours": "Mon – Fri: 8:00 AM – 8:00 PM EST | Sat: 9:00 AM – 5:00 PM EST"
+  }
+}

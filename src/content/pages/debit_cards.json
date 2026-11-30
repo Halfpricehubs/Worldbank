@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "eyebrow": "Debit Cards",
+    "headline": "Your Money, Always Within Reach",
+    "description": "Bank of World debit cards are accepted worldwide. Manage your card, set spending limits and freeze or unfreeze instantly from your online banking dashboard."
+  },
+  "features": [
+    {
+      "id": "f1",
+      "title": "Worldwide Acceptance",
+      "description": "Use your debit card at millions of merchants and ATMs worldwide wherever major cards are accepted."
+    },
+    {
+      "id": "f2",
+      "title": "Instant Freeze & Unfreeze",
+      "description": "Lost your card? Freeze it instantly from your online banking dashboard and unfreeze it just as quickly when found."
+    },
+    {
+      "id": "f3",
+      "title": "Spending Controls",
+      "description": "Set daily spending limits and transaction categories to stay in control of your budget."
+    },
+    {
+      "id": "f4",
+      "title": "Real-Time Alerts",
+      "description": "Receive instant notifications for every transaction so you always know how your money is being spent."
+    }
+  ],
+  "cta_headline": "Get Your Debit Card",
+  "cta_description": "A debit card is included with every Bank of World checking account. Open an account to get started.",
+  "cta_button": "Open an Account"
+}

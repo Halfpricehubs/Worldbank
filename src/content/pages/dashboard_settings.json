@@ -1,0 +1,44 @@
+{
+  "heading": "Settings",
+  "subheading": "Manage your profile, security, and notification preferences",
+  "profileHeading": "Profile Information",
+  "nameLabel": "Full Name",
+  "emailLabel": "Email Address",
+  "phoneLabel": "Phone Number",
+  "addressLabel": "Mailing Address",
+  "saveLabel": "Save Changes",
+  "savedLabel": "Saved!",
+  "securityHeading": "Security",
+  "changePasswordLabel": "Change Password",
+  "currentPasswordLabel": "Current Password",
+  "newPasswordLabel": "New Password",
+  "confirmPasswordLabel": "Confirm New Password",
+  "updatePasswordLabel": "Update Password",
+  "notificationsHeading": "Notifications",
+  "notifications": [
+    {
+      "id": "n1",
+      "label": "Transaction alerts",
+      "description": "Get notified for every transaction",
+      "enabled": true
+    },
+    {
+      "id": "n2",
+      "label": "Low balance alerts",
+      "description": "Alert when balance drops below $500",
+      "enabled": true
+    },
+    {
+      "id": "n3",
+      "label": "Monthly statements",
+      "description": "Email when your statement is ready",
+      "enabled": true
+    },
+    {
+      "id": "n4",
+      "label": "Promotional offers",
+      "description": "News about products and special rates",
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "headline": "Open Your Account",
+  "subheadline": "Complete the form below. The application takes approximately 10–15 minutes.",
+  "why_headline": "Why Bank of World?",
+  "benefits": [
+    "No hidden fees or minimum balance requirements",
+    "Debit card included with every checking account",
+    "24/7 online and mobile banking access",
+    "Domestic and international money transfers",
+    "Industry-standard security and fraud monitoring",
+    "Dedicated customer support team"
+  ],
+  "submit_button": "SUBMIT APPLICATION",
+  "success_headline": "Application Submitted",
+  "success_ref_label": "Your application reference number is:",
+  "success_body": "You will receive a confirmation email within 24 hours. If you have questions, please contact our support team.",
+  "already_have_account": "Already have an account?",
+  "sign_in_link": "Sign In"
+}

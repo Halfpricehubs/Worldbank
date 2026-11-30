@@ -1,0 +1,10 @@
+{
+  "heading": "Admin Portal",
+  "subheading": "Authorized personnel only",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "submitLabel": "Sign In to Admin Portal",
+  "loadingLabel": "Signing in…",
+  "setupLink": "Create admin account",
+  "setupPrompt": "First time?"
+}

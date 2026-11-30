@@ -1,0 +1,35 @@
+{
+  "heading": "Savings Goals",
+  "subheading": "Track your progress toward the things that matter most",
+  "addGoalLabel": "Add Goal",
+  "targetLabel": "Target",
+  "savedLabel": "Saved",
+  "remainingLabel": "Remaining",
+  "completedLabel": "Completed",
+  "goals": [
+    {
+      "id": "g1",
+      "name": "Emergency Fund",
+      "target": 15000,
+      "saved": 8200,
+      "emoji": "🛡️",
+      "deadline": "2027-06-01"
+    },
+    {
+      "id": "g2",
+      "name": "Vacation to Japan",
+      "target": 5000,
+      "saved": 3100,
+      "emoji": "✈️",
+      "deadline": "2027-03-01"
+    },
+    {
+      "id": "g3",
+      "name": "New Car Down Payment",
+      "target": 10000,
+      "saved": 2500,
+      "emoji": "🚗",
+      "deadline": "2027-12-01"
+    }
+  ]
+}

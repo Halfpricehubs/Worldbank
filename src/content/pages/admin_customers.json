@@ -1,0 +1,8 @@
+{
+  "heading": "Customer Management",
+  "subheading": "View accounts, edit balances, manage transactions, and send messages",
+  "searchPlaceholder": "Search customers…",
+  "noCustomers": "No customers found.",
+  "loading": "Loading…",
+  "selectPrompt": "Select a customer to manage their account"
+}

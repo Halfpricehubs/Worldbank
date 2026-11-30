@@ -1,0 +1,25 @@
+{
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png",
+    "lightSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/18c8f51e-9a31-49e7-a60d-7308d692e281/transparent-4345f50e-ff56-4a4c-8095-ea84e7439546/logo-logo.png",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/76123403-e3a5-43d5-9620-61fe74c35704/horizontal-transparent-98e61046-02aa-4c53-abfc-e56133485005/logo-logo.png"
+  },
+  "pages/home/personal-banking": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2262233652"
+  },
+  "pages/home/business-banking": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2166832912"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/90837b1a-3ecd-42e3-bbe3-078126b80216/favicon-transparent-7d58aa1c-aa49-4da7-940f-a13a8d6fee68/logo-logo.png",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/2e738f71-0c17-42ad-83f2-371f17d3557d/session/90837b1a-3ecd-42e3-bbe3-078126b80216/favicon-transparent-7d58aa1c-aa49-4da7-940f-a13a8d6fee68/logo-logo.png"
+  },
+  "pages/personal-banking/hero": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2197540683"
+  }
+}
