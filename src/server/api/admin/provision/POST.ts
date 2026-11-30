@@ -83,17 +83,18 @@ export default async function handler(req: Request, res: Response) {
         memberSince: today,
       });
 
-      const checkingId = randomUUID();
-      await tx.insert(bankAccounts).values({
-        id: checkingId,
-        customerId: userId,
-        type: 'checking',
-        label: acctCurrency === 'EUR' ? 'Primary Current Account' : 'Primary Checking',
-        accountNumber: `****${randomInt(1000, 10000)}`,
-        currency: acctCurrency,
-        balance: '0.00',
-        availableBalance: '0.00',
-      });
+      if (accountType === 'checking' || accountType === 'both') {
+        await tx.insert(bankAccounts).values({
+          id: randomUUID(),
+          customerId: userId,
+          type: 'checking',
+          label: acctCurrency === 'EUR' ? 'Primary Current Account' : 'Primary Checking',
+          accountNumber: `****${randomInt(1000, 10000)}`,
+          currency: acctCurrency,
+          balance: '0.00',
+          availableBalance: '0.00',
+        });
+      }
 
       if (accountType === 'savings' || accountType === 'both') {
         await tx.insert(bankAccounts).values({
