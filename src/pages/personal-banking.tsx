@@ -205,7 +205,7 @@ export default function PersonalBankingPage() {
                 style={{ aspectRatio: '4/3' }}
               >
                 <img
-                  src="/airo-assets/images/pages/personal-banking/hero"
+                  src="/personal-banking-illustration.svg"
                   alt="Person using Bank of World mobile banking app"
                   className="w-full h-full object-cover"
                   loading="lazy"

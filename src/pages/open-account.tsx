@@ -67,7 +67,7 @@ export default function OpenAccountPage() {
             {/* Left: benefits */}
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: 'easeOut' as const }} className="lg:col-span-1">
               <Link to="/" className="inline-block mb-8">
-                <img src="/airo-assets/images/logo/horizontal" alt="Bank of World" className="h-auto max-h-10 w-auto max-w-[180px] object-contain" />
+                <img src="/bank-of-world-logo.svg" alt="Bank of World" className="h-auto max-h-10 w-auto max-w-[180px] object-contain" />
               </Link>
               <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: 'var(--font-heading)', color: 'hsl(var(--primary))' }}><span>{open_account.why_headline}</span></h2>
               <div className="flex flex-col gap-4">

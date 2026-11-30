@@ -58,7 +58,7 @@ export default function HomePage() {
               '@id': 'https://bankof.world/#organization',
               name: 'Bank of World',
               url: 'https://bankof.world',
-              logo: 'https://bankof.world/logo.png',
+              logo: 'https://bowofficial.sbs/bank-of-world-logo.svg',
               description: 'Bank of World offers personal and business banking, checking and savings accounts, money transfers, debit cards and loans.',
               sameAs: [],
             },
@@ -222,7 +222,7 @@ export default function HomePage() {
                 className="order-2 lg:order-1"
               >
                 <img
-                  src="/airo-assets/images/pages/home/personal-banking"
+                  src="/personal-banking-illustration.svg"
                   alt="Personal banking services"
                   className="rounded-lg w-full object-cover"
                   style={{ maxHeight: '420px' }}
@@ -341,7 +341,7 @@ export default function HomePage() {
                 variants={fadeUp}
               >
                 <img
-                  src="/airo-assets/images/pages/home/business-banking"
+                  src="/business-banking-illustration.svg"
                   alt="Business banking services"
                   className="rounded-lg w-full object-cover"
                   style={{ maxHeight: '420px' }}
@@ -618,7 +618,7 @@ export default function HomePage() {
                     <div>
                       <p className="text-xs font-semibold mb-1" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>Email</p>
                       <a
-                        href="mailto:support@bankof.world"
+                        href="mailto:Support@bowofficial.sbs"
                         className="text-sm font-medium hover:opacity-80 transition-opacity"
                         style={{ color: 'hsl(var(--primary))', fontFamily: 'var(--font-sans)' }}
                       >
@@ -639,7 +639,7 @@ export default function HomePage() {
                     <div>
                       <p className="text-xs font-semibold mb-1" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>Phone</p>
                       <a
-                        href="tel:+16132226323"
+                        href="tel:+16692477696"
                         className="text-sm font-medium hover:opacity-80 transition-opacity"
                         style={{ color: 'hsl(var(--primary))', fontFamily: 'var(--font-sans)' }}
                       >
