@@ -18,7 +18,9 @@
     "type-check": "if [ -f scripts/airo-typecheck.mjs ]; then node scripts/airo-typecheck.mjs; else npx tsc --noEmit --pretty false; fi",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
     "clean": "rm -rf dist node_modules/.vite",
-    "reset": "npm run clean && npm install"
+    "reset": "npm run clean && npm install",
+    "start": "node dist/server.bundle.mjs",
+    "db:init": "tsx scripts/init-db.ts"
   },
   "dependencies": {
     "@dr.pogodin/react-helmet": "~3.1.1",
@@ -115,7 +117,6 @@
     "baseline-browser-mapping": "^2.11.0",
     "better-npm-audit": "^3.11.0",
     "eslint": "^9.16.0",
-    "eslint-plugin-no-unsanitized": "^3.0.2",
     "eslint-plugin-react": "^7.22.0",
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.14",

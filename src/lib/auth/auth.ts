@@ -50,6 +50,7 @@ export function getAuth() {
     }),
 
     secret: authSecret,
+    ...(process.env.BETTER_AUTH_URL ? { baseURL: process.env.BETTER_AUTH_URL } : {}),
 
     // Protect admin status field from user input
     user: {
@@ -74,6 +75,14 @@ export function getAuth() {
       try {
         const originUrl = new URL(origin);
         const hostname = originUrl.hostname;
+        const configuredOrigins = (process.env.BETTER_AUTH_TRUSTED_ORIGINS || process.env.BETTER_AUTH_URL || '')
+          .split(',')
+          .map((value) => value.trim())
+          .filter(Boolean)
+          .map((value) => {
+            try { return new URL(value).origin; } catch { return value; }
+          });
+        if (configuredOrigins.includes(originUrl.origin)) return [origin];
 
         // Trust all airoapp.ai subdomains
         if (hostname.endsWith('.airoapp.ai') || hostname.endsWith('.test-airoapp.ai')) {
