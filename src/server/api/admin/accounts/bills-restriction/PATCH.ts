@@ -18,13 +18,19 @@ export default async function handler(req: Request, res: Response) {
   if (typeof restricted !== 'boolean') {
     return res.status(400).json({ error: 'restricted (boolean) is required.' });
   }
+  if (restrictionMessage !== undefined &&
+      (typeof restrictionMessage !== 'string' || restrictionMessage.length > 512)) {
+    return res.status(400).json({ error: 'Restriction message must be 512 characters or fewer.' });
+  }
 
-  await db.update(bankAccounts)
+  const [account] = await db.update(bankAccounts)
     .set({
       billsRestricted: restricted,
-      billsRestrictionMessage: restricted ? (restrictionMessage ?? null) : null,
+      billsRestrictionMessage: restricted ? (restrictionMessage?.trim() || null) : null,
     })
-    .where(eq(bankAccounts.id, accountId));
+    .where(eq(bankAccounts.id, accountId))
+    .returning({ id: bankAccounts.id });
 
-  res.json({ ok: true, restricted });
+  if (!account) return res.status(404).json({ error: 'Account not found.' });
+  return res.json({ ok: true, restricted });
 }
