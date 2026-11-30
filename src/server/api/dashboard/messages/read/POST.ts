@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
-import { db } from '../../../db/client.js';
-import { adminMessages } from '../../../db/schema.js';
+import { db } from '../../../../db/client.js';
+import { adminMessages } from '../../../../db/schema.js';
 import { eq, and } from 'drizzle-orm';
-import { getAuth } from '../../../../lib/auth/auth.js';
+import { getAuth } from '../../../../../lib/auth/auth.js';
 
 export default async function handler(req: Request, res: Response) {
   let userId: string | null = null;
