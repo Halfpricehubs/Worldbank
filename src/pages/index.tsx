@@ -222,7 +222,7 @@ export default function HomePage() {
                 className="order-2 lg:order-1"
               >
                 <img
-                  src="/airo-assets/images/pages/home/personal-banking"
+                  src="/personal-banking-illustration.svg"
                   alt="Personal banking services"
                   className="rounded-lg w-full object-cover"
                   style={{ maxHeight: '420px' }}
@@ -341,7 +341,7 @@ export default function HomePage() {
                 variants={fadeUp}
               >
                 <img
-                  src="/airo-assets/images/pages/home/business-banking"
+                  src="/business-banking-illustration.svg"
                   alt="Business banking services"
                   className="rounded-lg w-full object-cover"
                   style={{ maxHeight: '420px' }}
