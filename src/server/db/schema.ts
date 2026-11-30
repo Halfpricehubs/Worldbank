@@ -1,5 +1,6 @@
 import {
   pgTable,
+  serial,
   varchar,
   text,
   boolean,
