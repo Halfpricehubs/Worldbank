@@ -62,7 +62,7 @@ export default function DashboardSidebar({ customerName, mobileOpen, onClose }: 
         >
           <Link to="/" className="block">
             <img
-              src="/airo-assets/images/logo/horizontal/dark"
+              src="/bank-of-world-logo.svg"
               alt="Bank of World"
               className="h-auto max-h-8 w-auto max-w-[140px] object-contain"
             />
