@@ -13,9 +13,15 @@ export default async function handler(req: Request, res: Response) {
     return res.status(400).json({ error: 'applicationId and status (approved|rejected) are required.' });
   }
 
+  const [application] = await db.select().from(applications)
+    .where(eq(applications.applicationId, applicationId)).limit(1);
+  if (!application) return res.status(404).json({ error: 'Application not found.' });
+  if (application.customerId) return res.status(409).json({ error: 'A provisioned application cannot be changed.' });
+  if (application.status !== 'pending') return res.status(409).json({ error: 'Only pending applications can be reviewed.' });
+
   await db.update(applications)
     .set({ status: status as 'approved' | 'rejected' })
     .where(eq(applications.applicationId, applicationId));
 
-  res.json({ ok: true });
+  return res.json({ ok: true, applicationId, status });
 }
