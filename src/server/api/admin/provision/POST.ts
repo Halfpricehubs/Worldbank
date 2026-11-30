@@ -1,26 +1,21 @@
 /**
  * POST /api/admin/provision
- *
- * Admin-only endpoint. Creates a BetterAuth user + customer profile + bank accounts
- * for an approved applicant. The temporary password is set here; the customer should
- * change it on first login.
- *
- * Body: { applicationId, email, password, firstName, lastName, accountType, currency }
- * currency: 'USD' | 'EUR' — defaults to 'USD'
+ * Admin-only customer provisioning. Creates the auth identity, customer profile,
+ * bank accounts, and application link in one database transaction.
  */
 import type { Request, Response } from 'express';
 import { db } from '../../../db/client.js';
-import { applications, customers, bankAccounts } from '../../../db/schema.js';
+import { applications, customers, bankAccounts, user as userTable, account as authAccount } from '../../../db/schema.js';
 import { eq } from 'drizzle-orm';
 import { requireAdmin } from '../../../admin-guard.js';
-import { createUserDirect } from '../../../auth-helpers.js';
-import { randomUUID } from 'node:crypto';
+import { hashPasswordForAuth } from '../../../auth-helpers.js';
+import { randomUUID, randomInt } from 'node:crypto';
 
 export default async function handler(req: Request, res: Response) {
   const guard = await requireAdmin(req, res);
   if (!guard) return;
 
-  const { applicationId, email, password, firstName, lastName, accountType, currency } = req.body as {
+  const { applicationId, email: rawEmail, password, firstName, lastName, accountType, currency } = req.body as {
     applicationId?: string;
     email?: string;
     password?: string;
@@ -30,92 +25,107 @@ export default async function handler(req: Request, res: Response) {
     currency?: string;
   };
 
-  if (!applicationId || !email || !password || !firstName || !lastName || !accountType) {
+  const email = rawEmail?.trim().toLowerCase();
+  if (!applicationId || !email || !password || !firstName?.trim() || !lastName?.trim() || !accountType) {
     return res.status(400).json({ error: 'applicationId, email, password, firstName, lastName and accountType are required.' });
   }
-
-  if (password.length < 8) {
-    return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+  if (password.length < 12) return res.status(400).json({ error: 'Use a password with at least 12 characters.' });
+  if (!['checking', 'savings', 'both'].includes(accountType)) {
+    return res.status(400).json({ error: 'accountType must be checking, savings, or both.' });
   }
-
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Enter a valid email address.' });
+  }
   const acctCurrency = currency === 'EUR' ? 'EUR' : 'USD';
+  const cleanFirstName = firstName.trim().slice(0, 255);
+  const cleanLastName = lastName.trim().slice(0, 255);
 
-  // Check application exists
-  const [app] = await db.select().from(applications)
-    .where(eq(applications.applicationId, applicationId))
-    .limit(1);
-
-  if (!app) {
-    return res.status(404).json({ error: 'Application not found.' });
-  }
-  if (app.customerId) {
-    return res.status(409).json({ error: 'This application has already been provisioned.' });
-  }
-
-  // Create BetterAuth-compatible user directly (bypasses disableSignUp)
-  let userId: string;
   try {
-    userId = await createUserDirect({ email, password, name: `${firstName} ${lastName}` });
-  } catch (err) {
-    const msg = String(err);
-    if (msg.includes('DUPLICATE_EMAIL')) {
-      return res.status(409).json({ error: 'An account with that email already exists.' });
-    }
-    return res.status(500).json({ error: 'Failed to create auth account.', detail: msg });
-  }
-  const today = new Date().toISOString().slice(0, 10);
+    const userId = randomUUID();
+    const authAccountId = randomUUID();
+    const passwordHash = await hashPasswordForAuth(password);
+    const today = new Date().toISOString().slice(0, 10);
 
-  // Create customer profile
-  await db.insert(customers).values({
-    id: userId,
-    firstName,
-    lastName,
-    email,
-    memberSince: today,
-  });
+    await db.transaction(async (tx) => {
+      const [app] = await tx.select().from(applications)
+        .where(eq(applications.applicationId, applicationId))
+        .for('update')
+        .limit(1);
+      if (!app) throw new Error('APPLICATION_NOT_FOUND');
+      if (app.status !== 'approved') throw new Error('APPLICATION_NOT_APPROVED');
+      if (app.customerId) throw new Error('APPLICATION_ALREADY_PROVISIONED');
 
-  // Create bank accounts based on accountType
-  const checkingId = randomUUID();
-  const last4Checking = Math.floor(1000 + Math.random() * 9000).toString();
-  const checkingLabel = acctCurrency === 'EUR' ? 'Primary Current Account' : 'Primary Checking';
+      const [existing] = await tx.select({ id: userTable.id })
+        .from(userTable)
+        .where(eq(userTable.email, email))
+        .limit(1);
+      if (existing) throw new Error('DUPLICATE_EMAIL');
 
-  await db.insert(bankAccounts).values({
-    id: checkingId,
-    customerId: userId,
-    type: 'checking',
-    label: checkingLabel,
-    accountNumber: `****${last4Checking}`,
-    currency: acctCurrency,
-    balance: '0.00',
-    availableBalance: '0.00',
-  });
+      await tx.insert(userTable).values({
+        id: userId,
+        name: `${cleanFirstName} ${cleanLastName}`,
+        email,
+        emailVerified: true,
+        isAdmin: false,
+      });
+      await tx.insert(authAccount).values({
+        id: authAccountId,
+        accountId: userId,
+        providerId: 'credential',
+        userId,
+        password: passwordHash,
+      });
+      await tx.insert(customers).values({
+        id: userId,
+        firstName: cleanFirstName,
+        lastName: cleanLastName,
+        email,
+        memberSince: today,
+      });
 
-  if (accountType === 'savings' || accountType === 'both') {
-    const savingsId = randomUUID();
-    const last4Savings = Math.floor(1000 + Math.random() * 9000).toString();
-    const savingsLabel = acctCurrency === 'EUR' ? 'High-Yield Savings (EUR)' : 'High-Yield Savings';
-    await db.insert(bankAccounts).values({
-      id: savingsId,
-      customerId: userId,
-      type: 'savings',
-      label: savingsLabel,
-      accountNumber: `****${last4Savings}`,
-      currency: acctCurrency,
-      balance: '0.00',
-      availableBalance: '0.00',
-      interestRate: '4.75',
+      if (accountType === 'checking' || accountType === 'both') {
+        await tx.insert(bankAccounts).values({
+          id: randomUUID(),
+          customerId: userId,
+          type: 'checking',
+          label: acctCurrency === 'EUR' ? 'Primary Current Account' : 'Primary Checking',
+          accountNumber: `****${randomInt(1000, 10000)}`,
+          currency: acctCurrency,
+          balance: '0.00',
+          availableBalance: '0.00',
+        });
+      }
+
+      if (accountType === 'savings' || accountType === 'both') {
+        await tx.insert(bankAccounts).values({
+          id: randomUUID(),
+          customerId: userId,
+          type: 'savings',
+          label: acctCurrency === 'EUR' ? 'High-Yield Savings (EUR)' : 'High-Yield Savings',
+          accountNumber: `****${randomInt(1000, 10000)}`,
+          currency: acctCurrency,
+          balance: '0.00',
+          availableBalance: '0.00',
+          interestRate: '4.75',
+        });
+      }
+
+      await tx.update(applications)
+        .set({ status: 'approved', customerId: userId })
+        .where(eq(applications.applicationId, applicationId));
     });
+
+    return res.status(201).json({
+      ok: true,
+      userId,
+      message: `Login created for ${cleanFirstName} ${cleanLastName} with ${acctCurrency} accounts. The customer can now sign in with ${email}.`,
+    });
+  } catch (error) {
+    const code = error instanceof Error ? error.message : '';
+    if (code === 'APPLICATION_NOT_FOUND') return res.status(404).json({ error: 'Application not found.' });
+    if (code === 'APPLICATION_NOT_APPROVED') return res.status(409).json({ error: 'Approve this application before provisioning the customer.' });
+    if (code === 'APPLICATION_ALREADY_PROVISIONED') return res.status(409).json({ error: 'This application has already been provisioned.' });
+    if (code === 'DUPLICATE_EMAIL' || code.includes('unique')) return res.status(409).json({ error: 'An account with that email already exists.' });
+    throw error;
   }
-
-  // Mark application as approved + linked
-  await db.update(applications)
-    .set({ status: 'approved', customerId: userId })
-    .where(eq(applications.applicationId, applicationId));
-
-  const currencyLabel = acctCurrency === 'EUR' ? 'Euro (€)' : 'US Dollar ($)';
-  res.status(201).json({
-    ok: true,
-    userId,
-    message: `Login created for ${firstName} ${lastName} with ${currencyLabel} accounts. They can now sign in with ${email}.`,
-  });
 }

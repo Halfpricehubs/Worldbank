@@ -8,8 +8,8 @@ export default async function handler(req: Request, res: Response) {
   const guard = await requireAdmin(req, res);
   if (!guard) return;
 
-  const customerId = req.query.customerId as string;
-  if (!customerId) return res.status(400).json({ error: 'customerId query param required.' });
+  const customerId = req.params.customerId as string;
+  if (!customerId) return res.status(400).json({ error: 'Customer ID is required.' });
 
   const accts = await db.select().from(bankAccounts).where(eq(bankAccounts.customerId, customerId));
   const allTxns: typeof transactions.$inferSelect[] = [];
@@ -28,6 +28,7 @@ export default async function handler(req: Request, res: Response) {
     description: t.description,
     amount: parseFloat(String(t.amount)),
     category: t.category,
+    currency: t.currency ?? 'USD',
     accountId: t.accountId,
   })) });
 }

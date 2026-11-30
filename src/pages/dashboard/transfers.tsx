@@ -61,7 +61,7 @@ export default function DashboardTransfersPage() {
     if (!fromId || !toId) { setError('Please select both accounts.'); return; }
     if (fromId === toId) { setError('From and To accounts must be different.'); return; }
     if (!parsedAmount || parsedAmount <= 0) { setError('Please enter a valid amount.'); return; }
-    if (fromAccount && parsedAmount > fromAccount.balance) { setError('Insufficient funds in the selected account.'); return; }
+    if (fromAccount && parsedAmount > fromAccount.availableBalance) { setError('Insufficient funds in the selected account.'); return; }
     setStep('confirm');
   };
 
@@ -192,18 +192,19 @@ export default function DashboardTransfersPage() {
                 Between My Accounts
               </button>
               <button
-                onClick={() => setMode('external')}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-colors"
-                style={{
-                  background: mode === 'external' ? 'hsl(var(--primary))' : 'transparent',
-                  color: mode === 'external' ? 'hsl(var(--primary-foreground))' : 'hsl(var(--muted-foreground))',
-                  fontFamily: 'var(--font-sans)',
-                }}
+                type="button"
+                disabled
+                title="A verified external banking/payment provider is not connected."
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold opacity-50 cursor-not-allowed"
+                style={{ background: 'transparent', color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}
               >
                 <Globe size={15} />
-                External Bank
+                External Bank — unavailable
               </button>
             </div>
+            <p className="text-xs rounded-lg px-3 py-2" style={{ background: 'hsl(var(--accent) / 0.08)', color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
+              Transfers between your own accounts are available. External bank wires/ACH are disabled until a verified banking/payment provider is connected; no external transfer will be marked successful or deduct funds before then.
+            </p>
 
             {/* ── INTERNAL TRANSFER ── */}
             {mode === 'internal' && (
@@ -287,7 +288,7 @@ export default function DashboardTransfersPage() {
                         </div>
                         {fromAccount && (
                           <p className="text-xs mt-1" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
-                            Available: {formatCurrency(fromAccount.balance, fromAccount.currency)}
+                            Available: {formatCurrency(fromAccount.availableBalance, fromAccount.currency)}
                           </p>
                         )}
                       </div>
