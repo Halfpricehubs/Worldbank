@@ -13,6 +13,10 @@ export default defineConfig({
   out: './drizzle',
   dialect: 'postgresql',
   dbCredentials: { url },
+  // This application owns tables in public. Excluding other schemas avoids
+  // Drizzle's interactive duplicate-table/schema selection during Railway deploys.
+  schemaFilter: ['public'],
   verbose: true,
-  strict: true,
+  // Do not force interactive confirmations in Railway's non-TTY pre-deploy shell.
+  strict: false,
 });
