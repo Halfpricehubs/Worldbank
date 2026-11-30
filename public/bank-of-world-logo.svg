@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-labelledby="title desc">
+<title id="title">Bank of World</title><desc id="desc">Bank of World globe and orbital logo with Banking Without Boundaries tagline</desc>
+<rect width="720" height="430" fill="#fff"/>
+<defs><clipPath id="globe"><circle cx="360" cy="150" r="118"/></clipPath><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#d9e0e8"/><stop offset="1" stop-color="#8b9bad"/></linearGradient></defs>
+<circle cx="360" cy="150" r="121" fill="#09265e"/><g clip-path="url(#globe)" fill="none" stroke="#d9e2f0" stroke-width="2" opacity=".72">
+<ellipse cx="360" cy="150" rx="54" ry="118"/><ellipse cx="360" cy="150" rx="95" ry="118"/><path d="M238 150h244M250 95h220M250 205h220M360 30v240"/>
+</g>
+<g clip-path="url(#globe)" fill="#fff">
+<path d="M257 75l19-28 28-11 22 10 12 24-15 12-4 22-23 17-11 29-23-9-8-28-16-12z"/>
+<path d="M333 151l21 8 13 25-8 34-17 30-17-14-8-37z"/>
+<path d="M381 51l24-20 40 5 25 20-13 20-32 5-16 20-25-10z"/>
+<path d="M405 116l28-17 38 11 23 31-12 28-31 10-20 31-20-12-7-36-19-19z"/>
+<path d="M444 211l25-12 26 19-10 31-28 12-20-19z"/>
+</g>
+<text x="360" y="194" fill="#fff" font-family="Arial,sans-serif" font-size="116" font-weight="700" text-anchor="middle" letter-spacing="-10">BW</text>
+<path d="M180 197C237 86 423 16 548 64c37 14 53 37 39 61" fill="none" stroke="#09265e" stroke-width="20" stroke-linecap="round"/>
+<path d="M175 202C252 258 449 263 557 202" fill="none" stroke="url(#silver)" stroke-width="17" stroke-linecap="round"/>
+<path d="M548 64c30-7 55-3 71 8" fill="none" stroke="#09265e" stroke-width="10" stroke-linecap="round"/>
+<text x="360" y="342" text-anchor="middle" fill="#09265e" font-family="Arial,sans-serif" font-size="59" font-weight="800" letter-spacing="1">BANK OF WORLD</text>
+<path d="M52 370h85m446 0h85" stroke="#09265e" stroke-width="3"/>
+<text x="360" y="380" text-anchor="middle" fill="#09265e" font-family="Arial,sans-serif" font-size="22" letter-spacing="6">BANKING WITHOUT BOUNDARIES</text>
+</svg>
