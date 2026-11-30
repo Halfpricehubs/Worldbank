@@ -27,6 +27,7 @@ export interface Customer {
   memberSince: string;
   accounts: Account[];
   transactions: Transaction[];
+  messages?: { id: number; subject: string; body: string; read: boolean; createdAt: string }[];
 }
 
 export interface DashboardData {
