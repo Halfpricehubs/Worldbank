@@ -405,6 +405,9 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   },
 
   ssr: {
+    // Keep the native PostgreSQL driver external so pg can gracefully
+    // handle its optional pg-native dependency at runtime.
+    external: ["pg"],
     noExternal: isSsrBuild ? true : undefined
   },
 
