@@ -107,11 +107,11 @@ export default function Footer() {
                   Email
                 </p>
                 <a
-                  href="mailto:support@bankof.world"
+                  href="mailto:Support@bowofficial.sbs"
                   className="text-sm hover:text-accent transition-colors"
                   style={{ color: 'hsl(var(--bow-white-75))', fontFamily: 'var(--font-sans)' }}
                 >
-                  support@bankof.world
+                  Support@bowofficial.sbs
                 </a>
               </div>
               <div>
@@ -122,11 +122,11 @@ export default function Footer() {
                   Phone
                 </p>
                 <a
-                  href="tel:+16132226323"
+                  href="tel:+16692477696"
                   className="text-sm"
                   style={{ color: 'hsl(var(--bow-white-75))', fontFamily: 'var(--font-sans)' }}
                 >
-                  +1 613-222-6323
+                  669-247-7696
                 </a>
               </div>
               <div>
