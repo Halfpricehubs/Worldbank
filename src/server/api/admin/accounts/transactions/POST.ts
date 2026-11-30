@@ -14,8 +14,8 @@ export default async function handler(req: Request, res: Response) {
   if (!guard) return;
 
   const { accountId } = req.params as { accountId: string };
-  const { description, amount: rawAmount, date, category, updateBalance } = req.body as {
-    description?: string; amount?: number; date?: string; category?: string; updateBalance?: boolean;
+  const { description, amount: rawAmount, date, category } = req.body as {
+    description?: string; amount?: number; date?: string; category?: string;
   };
   const amount = Number(rawAmount);
   if (!accountId || !description?.trim() || !category?.trim() || !date ||
@@ -33,15 +33,13 @@ export default async function handler(req: Request, res: Response) {
       if (!acct) throw new Error('ACCOUNT_NOT_FOUND');
 
       const cents = Math.round(amount * 100);
-      if (updateBalance) {
-        const balance = Math.round(Number(acct.balance) * 100) + cents;
-        const available = Math.round(Number(acct.availableBalance) * 100) + cents;
-        if (balance < 0 || available < 0) throw new Error('NEGATIVE_BALANCE');
-        await tx.update(bankAccounts).set({
-          balance: (balance / 100).toFixed(2),
-          availableBalance: (available / 100).toFixed(2),
-        }).where(eq(bankAccounts.id, accountId));
-      }
+      const balance = Math.round(Number(acct.balance) * 100) + cents;
+      const available = Math.round(Number(acct.availableBalance) * 100) + cents;
+      if (balance < 0 || available < 0) throw new Error('NEGATIVE_BALANCE');
+      await tx.update(bankAccounts).set({
+        balance: (balance / 100).toFixed(2),
+        availableBalance: (available / 100).toFixed(2),
+      }).where(eq(bankAccounts.id, accountId));
 
       await tx.insert(transactions).values({
         txnId, accountId, date, description: description.trim(),
