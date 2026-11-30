@@ -1,6 +1,6 @@
 /**
  * POST /api/admin/messages/read
- * Marks a message as read.
+ * Marks a contact message as read.
  * Body: { id: number }
  */
 import type { Request, Response } from 'express';
@@ -14,8 +14,14 @@ export default async function handler(req: Request, res: Response) {
   if (!guard) return;
 
   const { id } = req.body as { id?: number };
-  if (!id) return res.status(400).json({ error: 'id is required.' });
+  if (!Number.isSafeInteger(id) || (id ?? 0) < 1) {
+    return res.status(400).json({ error: 'A valid positive message id is required.' });
+  }
 
-  await db.update(contactMessages).set({ read: true }).where(eq(contactMessages.id, id));
-  res.json({ ok: true });
+  const [message] = await db.update(contactMessages)
+    .set({ read: true })
+    .where(eq(contactMessages.id, id!))
+    .returning({ id: contactMessages.id });
+  if (!message) return res.status(404).json({ error: 'Contact message not found.' });
+  return res.json({ ok: true });
 }
