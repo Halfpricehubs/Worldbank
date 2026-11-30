@@ -146,5 +146,6 @@
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.28.2"
     }
-  }
+  },
+  "packageManager": "npm@10.8.2"
 }
