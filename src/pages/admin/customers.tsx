@@ -146,7 +146,6 @@ function TxnForm({
   const [amount, setAmount] = useState(txn ? String(txn.amount) : '');
   const [date, setDate] = useState(txn?.date ?? today);
   const [cat, setCat] = useState(txn?.category ?? 'Deposit');
-  const [updateBal, setUpdateBal] = useState(!txn);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ok' | 'err'>('idle');
   const [msg, setMsg] = useState('');
 
@@ -162,7 +161,7 @@ function TxnForm({
     } else {
       res = await fetch(`/api/admin/accounts/${accountId}/transactions`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ description: desc, amount: parseFloat(amount), date, category: cat, updateBalance: updateBal }),
+        body: JSON.stringify({ description: desc, amount: parseFloat(amount), date, category: cat }),
       });
     }
     const json = await res.json() as { ok?: boolean; txnId?: string };
@@ -202,12 +201,6 @@ function TxnForm({
           {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
       </div>
-      {!txn && (
-        <label className="flex items-center gap-2 text-xs cursor-pointer" style={{ color: 'hsl(var(--foreground))', fontFamily: 'var(--font-sans)' }}>
-          <input type="checkbox" checked={updateBal} onChange={(e) => setUpdateBal(e.target.checked)} className="rounded" />
-          Also adjust account balance by this amount
-        </label>
-      )}
       <div className="flex gap-2 pt-1">
         <button onClick={() => onDone(null)} className="flex-1 text-xs px-3 py-2 rounded-lg border font-semibold"
           style={{ borderColor: 'hsl(var(--border))', color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
