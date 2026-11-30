@@ -1,16 +1,16 @@
 import {
-  mysqlTable,
+  pgTable,
   varchar,
   text,
   boolean,
   timestamp,
   decimal,
   int,
-} from 'drizzle-orm/mysql-core';
+} from 'drizzle-orm/pg-core';
 
 // ─── BetterAuth tables ────────────────────────────────────────────────────────
 
-export const user = mysqlTable('user', {
+export const user = pgTable('user', {
   id: varchar('id', { length: 36 }).primaryKey(),
   name: varchar('name', { length: 255 }),
   email: varchar('email', { length: 255 }).notNull().unique(),
@@ -18,10 +18,10 @@ export const user = mysqlTable('user', {
   image: text('image'),
   isAdmin: boolean('is_admin').default(false),
   createdAt: timestamp('created_at').defaultNow(),
-  updatedAt: timestamp('updated_at').defaultNow().onUpdateNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
-export const session = mysqlTable('session', {
+export const session = pgTable('session', {
   id: varchar('id', { length: 36 }).primaryKey(),
   expiresAt: timestamp('expires_at').notNull(),
   token: varchar('token', { length: 255 }).notNull().unique(),
@@ -31,10 +31,10 @@ export const session = mysqlTable('session', {
     .notNull()
     .references(() => user.id, { onDelete: 'cascade' }),
   createdAt: timestamp('created_at').defaultNow(),
-  updatedAt: timestamp('updated_at').defaultNow().onUpdateNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
-export const account = mysqlTable('account', {
+export const account = pgTable('account', {
   id: varchar('id', { length: 36 }).primaryKey(),
   accountId: varchar('account_id', { length: 255 }).notNull(),
   providerId: varchar('provider_id', { length: 255 }).notNull(),
@@ -49,16 +49,16 @@ export const account = mysqlTable('account', {
   scope: text('scope'),
   password: varchar('password', { length: 255 }),
   createdAt: timestamp('created_at').defaultNow(),
-  updatedAt: timestamp('updated_at').defaultNow().onUpdateNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
-export const verification = mysqlTable('verification', {
+export const verification = pgTable('verification', {
   id: varchar('id', { length: 36 }).primaryKey(),
   identifier: varchar('identifier', { length: 255 }).notNull(),
   value: varchar('value', { length: 255 }).notNull(),
   expiresAt: timestamp('expires_at').notNull(),
   createdAt: timestamp('created_at').defaultNow(),
-  updatedAt: timestamp('updated_at').defaultNow().onUpdateNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
 // ─── Banking tables ───────────────────────────────────────────────────────────
@@ -67,8 +67,8 @@ export const verification = mysqlTable('verification', {
  * Applications submitted via /open-account.
  * Admin reviews these and then provisions a login + bank accounts.
  */
-export const applications = mysqlTable('applications', {
-  id: int('id').primaryKey().autoincrement(),
+export const applications = pgTable('applications', {
+  id: serial('id').primaryKey().autoincrement(),
   applicationId: varchar('application_id', { length: 64 }).notNull().unique(),
   firstName: varchar('first_name', { length: 255 }).notNull(),
   lastName: varchar('last_name', { length: 255 }).notNull(),
@@ -79,13 +79,13 @@ export const applications = mysqlTable('applications', {
   // Set when admin provisions the customer login
   customerId: varchar('customer_id', { length: 36 }),
   createdAt: timestamp('created_at').defaultNow(),
-  updatedAt: timestamp('updated_at').defaultNow().onUpdateNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
 /**
  * Customer banking profile — linked 1:1 to a BetterAuth user.
  */
-export const customers = mysqlTable('customers', {
+export const customers = pgTable('customers', {
   id: varchar('id', { length: 36 }).primaryKey(), // same as user.id
   firstName: varchar('first_name', { length: 255 }).notNull(),
   lastName: varchar('last_name', { length: 255 }).notNull(),
@@ -97,7 +97,7 @@ export const customers = mysqlTable('customers', {
 /**
  * Bank accounts owned by a customer.
  */
-export const bankAccounts = mysqlTable('bank_accounts', {
+export const bankAccounts = pgTable('bank_accounts', {
   id: varchar('id', { length: 36 }).primaryKey(),
   customerId: varchar('customer_id', { length: 36 })
     .notNull()
@@ -119,8 +119,8 @@ export const bankAccounts = mysqlTable('bank_accounts', {
 /**
  * Transaction history for bank accounts.
  */
-export const transactions = mysqlTable('transactions', {
-  id: int('id').primaryKey().autoincrement(),
+export const transactions = pgTable('transactions', {
+  id: serial('id').primaryKey().autoincrement(),
   txnId: varchar('txn_id', { length: 64 }).notNull().unique(),
   accountId: varchar('account_id', { length: 36 })
     .notNull()
@@ -136,8 +136,8 @@ export const transactions = mysqlTable('transactions', {
 /**
  * Contact form submissions.
  */
-export const contactMessages = mysqlTable('contact_messages', {
-  id: int('id').primaryKey().autoincrement(),
+export const contactMessages = pgTable('contact_messages', {
+  id: serial('id').primaryKey().autoincrement(),
   name: varchar('name', { length: 255 }).notNull(),
   email: varchar('email', { length: 255 }).notNull(),
   subject: varchar('subject', { length: 512 }),
@@ -149,8 +149,8 @@ export const contactMessages = mysqlTable('contact_messages', {
 /**
  * Admin-to-customer in-app messages.
  */
-export const adminMessages = mysqlTable('admin_messages', {
-  id: int('id').primaryKey().autoincrement(),
+export const adminMessages = pgTable('admin_messages', {
+  id: serial('id').primaryKey().autoincrement(),
   customerId: varchar('customer_id', { length: 36 })
     .notNull()
     .references(() => customers.id, { onDelete: 'cascade' }),
