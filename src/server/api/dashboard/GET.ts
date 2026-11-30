@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { db } from '../../db/client.js';
-import { customers, bankAccounts, transactions } from '../../db/schema.js';
-import { eq } from 'drizzle-orm';
+import { customers, bankAccounts, transactions, adminMessages } from '../../db/schema.js';
+import { eq, desc } from 'drizzle-orm';
 import { getAuth } from '../../../lib/auth/auth.js';
 
 export default async function handler(req: Request, res: Response) {
@@ -24,6 +24,10 @@ export default async function handler(req: Request, res: Response) {
   }
 
   const accts = await db.select().from(bankAccounts).where(eq(bankAccounts.customerId, userId));
+
+  const messages = await db.select().from(adminMessages)
+    .where(eq(adminMessages.customerId, userId))
+    .orderBy(desc(adminMessages.createdAt)).limit(50);
 
   // Fetch transactions for all accounts
   const txnsByAccount: typeof transactions.$inferSelect[] = [];
@@ -54,6 +58,13 @@ export default async function handler(req: Request, res: Response) {
         balance: parseFloat(String(a.balance)),
         availableBalance: parseFloat(String(a.availableBalance)),
         interestRate: a.interestRate ? parseFloat(String(a.interestRate)) : undefined,
+      })),
+      messages: messages.map((message) => ({
+        id: message.id,
+        subject: message.subject,
+        body: message.body,
+        read: message.read ?? false,
+        createdAt: message.createdAt ? message.createdAt.toISOString() : new Date().toISOString(),
       })),
       transactions: txnsByAccount.map((t) => ({
         id: t.txnId,
