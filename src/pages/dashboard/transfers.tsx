@@ -61,7 +61,7 @@ export default function DashboardTransfersPage() {
     if (!fromId || !toId) { setError('Please select both accounts.'); return; }
     if (fromId === toId) { setError('From and To accounts must be different.'); return; }
     if (!parsedAmount || parsedAmount <= 0) { setError('Please enter a valid amount.'); return; }
-    if (fromAccount && parsedAmount > fromAccount.balance) { setError('Insufficient funds in the selected account.'); return; }
+    if (fromAccount && parsedAmount > fromAccount.availableBalance) { setError('Insufficient funds in the selected account.'); return; }
     setStep('confirm');
   };
 
@@ -288,7 +288,7 @@ export default function DashboardTransfersPage() {
                         </div>
                         {fromAccount && (
                           <p className="text-xs mt-1" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
-                            Available: {formatCurrency(fromAccount.balance, fromAccount.currency)}
+                            Available: {formatCurrency(fromAccount.availableBalance, fromAccount.currency)}
                           </p>
                         )}
                       </div>
