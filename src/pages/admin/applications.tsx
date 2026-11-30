@@ -328,8 +328,8 @@ export default function AdminApplicationsPage() {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold mb-1" style={{ color: 'hsl(var(--foreground))', fontFamily: 'var(--font-sans)' }}>Temporary Password</label>
-                        <input type="password" value={provPassword} onChange={(e) => setProvPassword(e.target.value)} required minLength={8}
-                          placeholder="Min. 8 characters"
+                        <input type="password" value={provPassword} onChange={(e) => setProvPassword(e.target.value)} required minLength={12}
+                          placeholder="Min. 12 characters"
                           className="w-full px-3 py-2 text-sm rounded-lg border outline-none"
                           style={{ background: 'hsl(var(--background))', borderColor: 'hsl(var(--border))', color: 'hsl(var(--foreground))', fontFamily: 'var(--font-sans)' }} />
                       </div>
