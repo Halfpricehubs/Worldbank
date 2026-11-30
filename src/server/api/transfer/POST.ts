@@ -1,109 +1,82 @@
 import type { Request, Response } from 'express';
 import { db } from '../../db/client.js';
 import { bankAccounts, transactions } from '../../db/schema.js';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, inArray, asc } from 'drizzle-orm';
 import { getAuth } from '../../../lib/auth/auth.js';
+import { randomUUID } from 'node:crypto';
 
 export default async function handler(req: Request, res: Response) {
-  // Verify session
   let userId: string | null = null;
   try {
     const session = await getAuth().api.getSession({ headers: req.headers as Record<string, string> });
     userId = session?.user?.id ?? null;
   } catch {
-    // auth not ready
+    // The request is unauthenticated when the auth session cannot be resolved.
   }
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
-  if (!userId) {
-    return res.status(401).json({ error: 'Unauthorized' });
-  }
-
-  const { fromAccountId, toAccountId, amount, memo } = req.body as {
+  const { fromAccountId, toAccountId, amount: rawAmount, memo } = req.body as {
     fromAccountId?: string;
     toAccountId?: string;
     amount?: number;
     memo?: string;
   };
-
-  if (!fromAccountId || !toAccountId || !amount || amount <= 0) {
-    return res.status(400).json({ error: 'fromAccountId, toAccountId, and a positive amount are required.' });
+  const amount = Number(rawAmount);
+  if (!fromAccountId || !toAccountId || !Number.isFinite(amount) || amount <= 0 || !Number.isSafeInteger(Math.round(amount * 100)) || Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-7) {
+    return res.status(400).json({ error: 'Provide two accounts and a positive amount with no more than two decimal places.' });
   }
+  if (fromAccountId === toAccountId) return res.status(400).json({ error: 'Cannot transfer to the same account.' });
 
-  if (fromAccountId === toAccountId) {
-    return res.status(400).json({ error: 'Cannot transfer to the same account.' });
-  }
+  try {
+    const result = await db.transaction(async (tx) => {
+      // Lock both rows in a stable order so concurrent/reversed transfers cannot
+      // spend the same balance or deadlock each other.
+      const rows = await tx.select().from(bankAccounts)
+        .where(inArray(bankAccounts.id, [fromAccountId, toAccountId]))
+        .orderBy(asc(bankAccounts.id))
+        .for('update');
+      const fromAcct = rows.find((a) => a.id === fromAccountId && a.customerId === userId);
+      const toAcct = rows.find((a) => a.id === toAccountId && a.customerId === userId);
+      if (!fromAcct || !toAcct) throw new Error('ACCOUNT_NOT_FOUND');
+      if (fromAcct.transferRestricted) throw new Error('TRANSFER_RESTRICTED');
+      if (fromAcct.currency !== toAcct.currency) throw new Error('CURRENCY_MISMATCH');
 
-  // Verify both accounts belong to this customer
-  const [fromAcct] = await db.select().from(bankAccounts)
-    .where(and(eq(bankAccounts.id, fromAccountId), eq(bankAccounts.customerId, userId)))
-    .limit(1);
+      const debit = Math.round(amount * 100);
+      const fromBalance = Math.round(Number(fromAcct.balance) * 100);
+      const fromAvailable = Math.round(Number(fromAcct.availableBalance) * 100);
+      const toBalance = Math.round(Number(toAcct.balance) * 100);
+      const toAvailable = Math.round(Number(toAcct.availableBalance) * 100);
+      if (fromAvailable < debit || fromBalance < debit) throw new Error('INSUFFICIENT_FUNDS');
 
-  const [toAcct] = await db.select().from(bankAccounts)
-    .where(and(eq(bankAccounts.id, toAccountId), eq(bankAccounts.customerId, userId)))
-    .limit(1);
+      const nextFromBalance = ((fromBalance - debit) / 100).toFixed(2);
+      const nextFromAvailable = ((fromAvailable - debit) / 100).toFixed(2);
+      const nextToBalance = ((toBalance + debit) / 100).toFixed(2);
+      const nextToAvailable = ((toAvailable + debit) / 100).toFixed(2);
+      await tx.update(bankAccounts).set({ balance: nextFromBalance, availableBalance: nextFromAvailable }).where(eq(bankAccounts.id, fromAccountId));
+      await tx.update(bankAccounts).set({ balance: nextToBalance, availableBalance: nextToAvailable }).where(eq(bankAccounts.id, toAccountId));
 
-  if (!fromAcct || !toAcct) {
-    return res.status(403).json({ error: 'Account not found or does not belong to you.' });
-  }
-
-  // Check transfer restriction on source account
-  if (fromAcct.transferRestricted) {
-    return res.status(403).json({
-      error: fromAcct.restrictionMessage ?? 'Transfers from this account are currently restricted. Please contact support for assistance.',
-      restricted: true,
+      const txnBase = `TRF-${randomUUID().replace(/-/g, '').toUpperCase()}`;
+      const description = memo?.trim() ? `Transfer — ${memo.trim().slice(0, 350)}` : 'Internal Transfer';
+      const today = new Date().toISOString().slice(0, 10);
+      await tx.insert(transactions).values([
+        { txnId: `${txnBase}-D`, accountId: fromAccountId, date: today, description: `${description} to ${toAcct.label}`, amount: (-debit / 100).toFixed(2), currency: fromAcct.currency ?? 'USD', category: 'Transfer' },
+        { txnId: `${txnBase}-C`, accountId: toAccountId, date: today, description: `${description} from ${fromAcct.label}`, amount: (debit / 100).toFixed(2), currency: toAcct.currency ?? 'USD', category: 'Transfer' },
+      ]);
+      return { fromBalance: Number(nextFromBalance), toBalance: Number(nextToBalance), currency: fromAcct.currency ?? 'USD', fromLabel: fromAcct.label, toLabel: toAcct.label };
     });
+
+    return res.json({
+      ok: true,
+      message: `Successfully transferred ${result.currency} ${amount.toFixed(2)} from ${result.fromLabel} to ${result.toLabel}.`,
+      newFromBalance: result.fromBalance,
+      newToBalance: result.toBalance,
+    });
+  } catch (error) {
+    const code = error instanceof Error ? error.message : '';
+    if (code === 'ACCOUNT_NOT_FOUND') return res.status(403).json({ error: 'Account not found or does not belong to you.' });
+    if (code === 'TRANSFER_RESTRICTED') return res.status(403).json({ error: 'Transfers from this account are currently restricted. Please contact support for assistance.', restricted: true });
+    if (code === 'CURRENCY_MISMATCH') return res.status(400).json({ error: 'Internal transfers require accounts in the same currency.' });
+    if (code === 'INSUFFICIENT_FUNDS') return res.status(400).json({ error: 'Insufficient available funds.' });
+    throw error;
   }
-
-  const fromBalance = parseFloat(String(fromAcct.balance));
-  if (fromBalance < amount) {
-    return res.status(400).json({ error: 'Insufficient funds.' });
-  }
-
-  const today = new Date().toISOString().slice(0, 10);
-  const txnBase = `TXN-${Date.now().toString(36).toUpperCase()}`;
-  const desc = memo ? `Transfer — ${memo}` : 'Internal Transfer';
-
-  // Deduct from source
-  await db.update(bankAccounts)
-    .set({
-      balance: String(fromBalance - amount),
-      availableBalance: String(fromBalance - amount),
-    })
-    .where(eq(bankAccounts.id, fromAccountId));
-
-  // Credit destination
-  const toBalance = parseFloat(String(toAcct.balance));
-  await db.update(bankAccounts)
-    .set({
-      balance: String(toBalance + amount),
-      availableBalance: String(toBalance + amount),
-    })
-    .where(eq(bankAccounts.id, toAccountId));
-
-  // Write debit transaction
-  await db.insert(transactions).values({
-    txnId: `${txnBase}-D`,
-    accountId: fromAccountId,
-    date: today,
-    description: `${desc} to ${toAcct.label}`,
-    amount: String(-amount),
-    category: 'Transfer',
-  });
-
-  // Write credit transaction
-  await db.insert(transactions).values({
-    txnId: `${txnBase}-C`,
-    accountId: toAccountId,
-    date: today,
-    description: `${desc} from ${fromAcct.label}`,
-    amount: String(amount),
-    category: 'Transfer',
-  });
-
-  res.json({
-    ok: true,
-    message: `Successfully transferred $${amount.toFixed(2)} from ${fromAcct.label} to ${toAcct.label}.`,
-    newFromBalance: fromBalance - amount,
-    newToBalance: toBalance + amount,
-  });
 }
