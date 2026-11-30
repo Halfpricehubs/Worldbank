@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
-import { Menu, Bell, TrendingUp, TrendingDown, DollarSign, RefreshCw } from 'lucide-react';
+import { Menu, Bell, TrendingUp, TrendingDown, DollarSign, RefreshCw, Mail, Check } from 'lucide-react';
 import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
 import AccountCard from '@/components/dashboard/AccountCard';
 import TransactionRow from '@/components/dashboard/TransactionRow';
@@ -221,6 +221,63 @@ export default function DashboardPage() {
                     ))}
                   </div>
                 </section>
+
+                {/* ── Messages from the bank ── */}
+                {customer.messages && customer.messages.length > 0 && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Mail size={17} style={{ color: 'hsl(var(--primary))' }} />
+                      <h2 className="text-base font-semibold" style={{ fontFamily: 'var(--font-heading)', color: 'hsl(var(--primary))' }}>
+                        Messages from the bank
+                      </h2>
+                      {customer.messages.some((message) => !message.read) && (
+                        <span className="text-xs rounded-full px-2 py-0.5" style={{ background: 'hsl(var(--accent) / 0.12)', color: 'hsl(var(--accent))' }}>
+                          New
+                        </span>
+                      )}
+                    </div>
+                    <div className="space-y-3">
+                      {customer.messages.map((message) => (
+                        <article key={message.id} className="rounded-xl bg-background p-4" style={{ border: '1px solid hsl(var(--border))' }}>
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-semibold text-sm" style={{ color: 'hsl(var(--foreground))' }}>{message.subject}</p>
+                              <p className="text-xs mt-1" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                                {new Date(message.createdAt).toLocaleString('en-US')}
+                              </p>
+                            </div>
+                            {!message.read && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  const response = await fetch('/api/dashboard/messages/read', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ id: message.id }),
+                                  });
+                                  if (response.ok) {
+                                    setData((current) => current ? {
+                                      ...current,
+                                      customer: {
+                                        ...current.customer,
+                                        messages: current.customer.messages?.map((item) => item.id === message.id ? { ...item, read: true } : item),
+                                      },
+                                    } : current);
+                                  }
+                                }}
+                                className="inline-flex items-center gap-1 text-xs font-semibold rounded-lg px-2.5 py-1.5"
+                                style={{ background: 'hsl(var(--primary) / 0.08)', color: 'hsl(var(--primary))' }}
+                              >
+                                <Check size={13} /> Mark read
+                              </button>
+                            )}
+                          </div>
+                          <p className="text-sm mt-3 whitespace-pre-wrap" style={{ color: 'hsl(var(--foreground))' }}>{message.body}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                )}
 
                 {/* ── Quick actions ── */}
                 <section>
