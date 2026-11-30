@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   FileText,
   MessageSquare,
+  Mail,
   Users,
   Menu,
   X,
@@ -16,6 +17,7 @@ const navItems = [
   { label: 'Overview', href: '/admin', icon: LayoutDashboard },
   { label: 'Applications', href: '/admin/applications', icon: FileText },
   { label: 'Messages', href: '/admin/messages', icon: MessageSquare },
+  { label: 'Email Center', href: '/admin/email', icon: Mail },
   { label: 'Customers', href: '/admin/customers', icon: Users },
 ];
 
