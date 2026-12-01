@@ -122,26 +122,13 @@ export default function DashboardTransfersPage() {
           memo: extMemo,
         }),
       });
-      const json = await res.json() as { ok?: boolean; error?: string; code?: string; txnId?: string; newBalance?: number };
+      const json = await res.json() as { ok?: boolean; error?: string; requestId?: string; status?: string; message?: string };
       if (!res.ok || !json.ok) {
-        setExtError(json.code === 'EXTERNAL_TRANSFER_PROVIDER_NOT_CONFIGURED'
-          ? 'This transfer could not be submitted. No funds were taken.'
-          : (json.error ?? 'Transfer failed.'));
+        setExtError(json.error ?? 'Transfer request could not be submitted.');
         setExtStep('form');
         return;
       }
-      setExtTxnId(json.txnId ?? '');
-      if (data && json.newBalance !== undefined) {
-        setData({
-          ...data,
-          customer: {
-            ...data.customer,
-            accounts: data.customer.accounts.map((a) =>
-              a.id === extFromId ? { ...a, balance: json.newBalance!, availableBalance: json.newBalance! } : a
-            ),
-          },
-        });
-      }
+      setExtTxnId(json.requestId ?? '');
       setExtStep('success');
     } catch { setExtError('Network error. Please try again.'); setExtStep('form'); }
   };
