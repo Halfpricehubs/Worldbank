@@ -29,8 +29,8 @@ export default async function handler(req: Request, res: Response) {
       restrictionMessage: restricted ? (restrictionMessage?.trim() || null) : null,
     })
     .where(eq(bankAccounts.id, accountId))
-    .returning({ id: bankAccounts.id });
+    .returning({ id: bankAccounts.id, transferRestricted: bankAccounts.transferRestricted });
 
   if (!account) return res.status(404).json({ error: 'Account not found.' });
-  return res.json({ ok: true, restricted });
+  return res.json({ ok: true, restricted: account.transferRestricted ?? false });
 }
