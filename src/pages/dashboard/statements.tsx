@@ -60,8 +60,8 @@ export default function DashboardStatementsPage() {
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: 'hsl(var(--muted))' }}>
       <Helmet>
-        <title>Statements — Bank of World</title>
-        <meta name="description" content="Download monthly statements and export transaction history for your Bank of World accounts." />
+        <title>Transaction History — Bank of World</title>
+        <meta name="description" content="Search, filter, and review transaction history across your accounts." />
         <meta name="robots" content="noindex" />
       </Helmet>
 
@@ -80,10 +80,10 @@ export default function DashboardStatementsPage() {
           </button>
           <div className="flex-1">
             <h1 className="text-lg font-bold" style={{ color: 'hsl(var(--foreground))', fontFamily: 'var(--font-heading)' }}>
-              {dashboard_statements.heading}
+              Transaction History
             </h1>
             <p className="text-xs" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
-              {dashboard_statements.subheading}
+              Review all credits and debits across your accounts.
             </p>
           </div>
           {/* Account filter */}
