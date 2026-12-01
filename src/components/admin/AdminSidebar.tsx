@@ -7,6 +7,7 @@ import {
   MessageSquare,
   Mail,
   Users,
+  ArrowLeftRight,
   Menu,
   X,
   LogOut,
@@ -18,6 +19,7 @@ const navItems = [
   { label: 'Applications', href: '/admin/applications', icon: FileText },
   { label: 'Messages', href: '/admin/messages', icon: MessageSquare },
   { label: 'Email Center', href: '/admin/email', icon: Mail },
+  { label: 'Transfer Requests', href: '/admin/transfers', icon: ArrowLeftRight },
   { label: 'Customers', href: '/admin/customers', icon: Users },
 ];
 
