@@ -1,10 +1,11 @@
 import type { Request, Response } from 'express';
-import { db } from '../../../../db/client.js';
+import { db, ensureTransferRequestsTable } from '../../../../db/client.js';
 import { transferRequests, bankAccounts, transactions } from '../../../../db/schema.js';
 import { eq, inArray, asc } from 'drizzle-orm';
 import { requireAdmin } from '../../../../admin-guard.js';
 import { randomUUID } from 'node:crypto';
 export default async function handler(req:Request,res:Response){
+ await ensureTransferRequestsTable();
  const admin=await requireAdmin(req,res);if(!admin)return;
  const {requestId,decision,message}=req.body as {requestId?:string;decision?:string;message?:string};
  if(!requestId||!['approved','declined'].includes(String(decision)))return res.status(400).json({error:'A request ID and approve/decline decision are required.'});
