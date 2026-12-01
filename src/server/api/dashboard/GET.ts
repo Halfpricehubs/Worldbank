@@ -34,12 +34,17 @@ export default async function handler(req: Request, res: Response) {
   for (const acct of accts) {
     const rows = await db.select().from(transactions)
       .where(eq(transactions.accountId, acct.id))
+      .orderBy(desc(transactions.createdAt))
       .limit(200);
     txnsByAccount.push(...rows);
   }
 
   // Sort by date desc
-  txnsByAccount.sort((a, b) => b.date.localeCompare(a.date));
+  txnsByAccount.sort((a, b) => {
+    const createdA = a.createdAt?.getTime() ?? new Date(`${a.date}T00:00:00Z`).getTime();
+    const createdB = b.createdAt?.getTime() ?? new Date(`${b.date}T00:00:00Z`).getTime();
+    return createdB - createdA;
+  });
 
   res.json({
     ok: true,
