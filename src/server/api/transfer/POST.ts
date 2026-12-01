@@ -1,11 +1,12 @@
 import type { Request, Response } from 'express';
-import { db } from '../../db/client.js';
+import { db, ensureTransferRequestsTable } from '../../db/client.js';
 import { bankAccounts, transferRequests } from '../../db/schema.js';
 import { eq, inArray, asc } from 'drizzle-orm';
 import { getAuth } from '../../../lib/auth/auth.js';
 import { randomUUID } from 'node:crypto';
 
 export default async function handler(req: Request,res: Response){
+ await ensureTransferRequestsTable();
  let userId:string|null=null;try{const s=await getAuth().api.getSession({headers:req.headers as Record<string,string>});userId=s?.user?.id??null;}catch{}
  if(!userId)return res.status(401).json({error:'Unauthorized'});
  const {fromAccountId,toAccountId,amount:rawAmount,memo}=req.body as {fromAccountId?:string;toAccountId?:string;amount?:number;memo?:string};
