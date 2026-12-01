@@ -12,7 +12,7 @@ export default async function handler(req: Request, res: Response) {
     return res.status(400).json({ error: 'First name, last name, email and account type are required.' });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Enter a valid email address.' });
-  if (!['checking', 'savings', 'both'].includes(accountType)) return res.status(400).json({ error: 'Choose a valid account type.' });
+  const accountTypeMap: Record<string, string> = { checking: 'checking', savings: 'savings', both: 'both', 'personal-checking': 'checking', 'personal-savings': 'savings', 'business-checking': 'checking', 'business-savings': 'savings' };\n  const normalizedAccountType = accountTypeMap[accountType];\n  if (!normalizedAccountType) return res.status(400).json({ error: 'Choose a valid account type.' });
   if (phone && phone.length > 32) return res.status(400).json({ error: 'Phone number is too long.' });
 
   const applicationId = `BOW-${randomUUID().replace(/-/g, '').slice(0, 16).toUpperCase()}`;
