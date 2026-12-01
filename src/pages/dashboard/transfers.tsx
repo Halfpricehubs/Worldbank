@@ -10,6 +10,7 @@ type TransferMode = 'internal' | 'external';
 
 export default function DashboardTransfersPage() {
   const [data, setData] = useState<DashboardData | null>(null);
+  const [requests, setRequests] = useState<Array<{id:string;type:string;amount:string;currency:string;status:string;adminMessage:string|null;createdAt:string|null}>>([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [mode, setMode] = useState<TransferMode>('internal');
 
@@ -44,6 +45,8 @@ export default function DashboardTransfersPage() {
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => { fetch('/api/transfer/requests').then(r => r.json()).then(d => { if (d.ok) setRequests(d.requests); }).catch(() => {}); }, [step, extStep]);
 
   const customer = data?.customer;
   const accounts = customer?.accounts ?? [];
@@ -216,8 +219,8 @@ export default function DashboardTransfersPage() {
                     <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: 'hsl(var(--status-success-bg) / 0.15)' }}>
                       <CheckCircle size={28} style={{ color: 'hsl(var(--status-success))' }} />
                     </div>
-                    <p className="text-lg font-bold mb-1" style={{ color: 'hsl(var(--foreground))', fontFamily: 'var(--font-heading)' }}>{dashboard_transfers.successHeading}</p>
-                    <p className="text-sm mb-2" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>{dashboard_transfers.successMessage}</p>
+                    <p className="text-lg font-bold mb-1" style={{ color: 'hsl(var(--foreground))', fontFamily: 'var(--font-heading)' }}>Request Submitted</p>
+                    <p className="text-sm mb-2" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>Your transfer request has been sent to the admin team for review. No funds have been deducted.</p>
                     <p className="text-2xl font-bold mb-6" style={{ color: 'hsl(var(--primary))', fontFamily: 'var(--font-heading)' }}>
                       {formatCurrency(parsedAmount, fromAccount?.currency)}
                     </p>
@@ -320,7 +323,7 @@ export default function DashboardTransfersPage() {
                     </div>
                     <p className="text-lg font-bold mb-1" style={{ color: 'hsl(var(--foreground))', fontFamily: 'var(--font-heading)' }}>Transfer Submitted</p>
                     <p className="text-sm mb-1" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
-                      Your wire transfer to <strong>{extRecipientName}</strong> has been initiated.
+                      Your external transfer request to <strong>{extRecipientName}</strong> is awaiting administrator review. No funds have been deducted.
                     </p>
                     <p className="text-2xl font-bold mb-2" style={{ color: 'hsl(var(--primary))', fontFamily: 'var(--font-heading)' }}>
                       {formatCurrency(extParsedAmount, extCurrency)}
@@ -446,6 +449,10 @@ export default function DashboardTransfersPage() {
             )}
 
           </div>
+          <section className="mt-6 rounded-xl border p-4" style={{background:'hsl(var(--card))',borderColor:'hsl(var(--border))'}}>
+            <h2 className="font-semibold mb-3" style={{color:'hsl(var(--foreground))'}}>Transfer request history</h2>
+            {requests.length===0?<p className="text-sm" style={{color:'hsl(var(--muted-foreground))'}}>Your submitted requests will appear here.</p>:<div className="space-y-3">{requests.map(r=><div key={r.id} className="border-b pb-3 last:border-0" style={{borderColor:'hsl(var(--border))'}}><div className="flex justify-between gap-2"><span className="text-sm font-medium capitalize">{r.type} · {formatCurrency(Number(r.amount),r.currency)}</span><span className="text-xs font-semibold uppercase">{r.status}</span></div>{r.adminMessage&&<p className="text-sm mt-1" style={{color:'hsl(var(--muted-foreground))'}}>Admin: {r.adminMessage}</p>}</div>)}</div>}
+          </section>
         </main>
       </div>
     </div>
