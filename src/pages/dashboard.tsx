@@ -16,18 +16,30 @@ export default function DashboardPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeAccountId, setActiveAccountId] = useState<string | null>(null);
 
+  const loadDashboard = async () => {
+    try {
+      const response = await fetch('/api/dashboard', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Dashboard request failed');
+      const d = await response.json() as DashboardData;
+      if (!d.ok || !d.customer) throw new Error('Invalid dashboard response');
+      setData(d);
+      setError(false);
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    fetch('/api/dashboard')
-      .then((r) => r.json() as Promise<DashboardData>)
-      .then((d) => {
-        setData(d);
-        if (d.customer.accounts[0]) setActiveAccountId(d.customer.accounts[0].id);
-        setLoading(false);
-      })
-      .catch(() => {
-        setError(true);
-        setLoading(false);
-      });
+    void loadDashboard();
+    const refresh = () => { void loadDashboard(); };
+    const interval = window.setInterval(refresh, 20000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refresh);
+    };
   }, []);
 
   const customer = data?.customer;
@@ -102,6 +114,14 @@ export default function DashboardPage() {
               </div>
             </div>
             <div className="flex items-center gap-2">
+              <button
+                onClick={() => { void loadDashboard(); }}
+                className="p-2 rounded-full hover:bg-muted transition-colors"
+                aria-label="Refresh account balances and transactions"
+                title="Refresh"
+              >
+                <RefreshCw size={17} style={{ color: 'hsl(var(--primary))' }} />
+              </button>
               <button
                 className="relative p-2 rounded-full hover:bg-muted transition-colors"
                 aria-label="Notifications"
