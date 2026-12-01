@@ -149,6 +149,32 @@ export const contactMessages = pgTable('contact_messages', {
 /**
  * Admin-to-customer in-app messages.
  */
+
+/**
+ * Customer-submitted transfers awaiting an administrator's decision.
+ * Approval of an external request is an administrative approval only; it does
+ * not represent settlement through a wire/ACH network.
+ */
+export const transferRequests = pgTable('transfer_requests', {
+  id: varchar('id', { length: 36 }).primaryKey(),
+  customerId: varchar('customer_id', { length: 36 }).notNull().references(() => customers.id, { onDelete: 'cascade' }),
+  fromAccountId: varchar('from_account_id', { length: 36 }).notNull().references(() => bankAccounts.id, { onDelete: 'cascade' }),
+  toAccountId: varchar('to_account_id', { length: 36 }).references(() => bankAccounts.id, { onDelete: 'set null' }),
+  type: varchar('type', { length: 16 }).notNull(), // internal | external
+  recipientName: varchar('recipient_name', { length: 255 }),
+  bankName: varchar('bank_name', { length: 255 }),
+  accountNumber: varchar('account_number', { length: 64 }),
+  routingOrIban: varchar('routing_or_iban', { length: 64 }),
+  amount: decimal('amount', { precision: 15, scale: 2 }).notNull(),
+  currency: varchar('currency', { length: 8 }).notNull(),
+  memo: varchar('memo', { length: 512 }),
+  status: varchar('status', { length: 16 }).notNull().default('pending'), // pending | approved | declined
+  adminMessage: text('admin_message'),
+  reviewedBy: varchar('reviewed_by', { length: 36 }),
+  createdAt: timestamp('created_at').defaultNow(),
+  reviewedAt: timestamp('reviewed_at'),
+});
+
 export const adminMessages = pgTable('admin_messages', {
   id: serial('id').primaryKey(),
   customerId: varchar('customer_id', { length: 36 })
