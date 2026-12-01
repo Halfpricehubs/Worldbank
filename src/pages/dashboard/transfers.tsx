@@ -358,10 +358,7 @@ export default function DashboardTransfersPage() {
                         </div>
                       ))}
                       <div className="rounded-lg p-3 mt-2" style={{ background: 'hsl(var(--accent) / 0.08)' }}>
-                        <p className="text-xs font-semibold mb-0.5" style={{ color: 'hsl(var(--foreground))', fontFamily: 'var(--font-sans)' }}>Processing Time</p>
-                        <p className="text-xs" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
-                          Domestic wire transfers arrive within <strong>1–2 business days</strong>. International transfers typically take <strong>2–5 business days</strong> depending on the destination country and receiving bank. Transfers submitted after 3:00 PM EST or on weekends/holidays are processed the next business day.
-                        </p>
+                        <p className="text-xs" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>This request will be reviewed by an administrator. Approval here does not mean a wire or ACH payment has been sent. No funds are deducted while the request is pending.</p>
                       </div>
                       {extError && <p className="text-xs text-destructive" style={{ fontFamily: 'var(--font-sans)' }}>{extError}</p>}
                       <div className="flex gap-3 pt-1">
