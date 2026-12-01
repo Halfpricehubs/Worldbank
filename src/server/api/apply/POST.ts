@@ -22,7 +22,7 @@ export default async function handler(req: Request, res: Response) {
     lastName: lastName.trim().slice(0, 255),
     email,
     phone: phone?.trim() || null,
-    accountType,
+    accountType: normalizedAccountType,
     status: 'pending',
   });
 
