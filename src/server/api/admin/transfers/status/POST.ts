@@ -24,6 +24,20 @@ export default async function handler(req:Request,res:Response){
     await tx.update(bankAccounts).set({balance:((tb+cents)/100).toFixed(2),availableBalance:((ta+cents)/100).toFixed(2)}).where(eq(bankAccounts.id,to.id));
     const id='TRF-'+randomUUID().replace(/-/g,'').toUpperCase(),date=new Date().toISOString().slice(0,10);
     await tx.insert(transactions).values([{txnId:id+'-D',accountId:from.id,date,description:'Approved transfer to '+to.label+(request.memo?' — '+request.memo:''),amount:(-cents/100).toFixed(2),currency:request.currency,category:'Transfer'},{txnId:id+'-C',accountId:to.id,date,description:'Approved transfer from '+from.label,amount:(cents/100).toFixed(2),currency:request.currency,category:'Transfer'}]);
+   } else if(decision==='approved'&&request.type==='external') {
+    // External approval debits the sandbox ledger only. No wire/ACH settlement occurs.
+    const [from]=await tx.select().from(bankAccounts).where(eq(bankAccounts.id,request.fromAccountId)).for('update').limit(1);
+    if(!from||from.customerId!==request.customerId)throw new Error('ACCOUNT_NOT_FOUND');
+    if(from.transferRestricted)throw new Error('TRANSFER_RESTRICTED');
+    const cents=Math.round(Number(request.amount)*100),fb=Math.round(Number(from.balance)*100),fa=Math.round(Number(from.availableBalance)*100);
+    if(fb<cents||fa<cents)throw new Error('INSUFFICIENT_FUNDS');
+    await tx.update(bankAccounts).set({balance:((fb-cents)/100).toFixed(2),availableBalance:((fa-cents)/100).toFixed(2)}).where(eq(bankAccounts.id,from.id));
+    const id='EXT-'+randomUUID().replace(/-/g,'').toUpperCase(),date=new Date().toISOString().slice(0,10);
+    await tx.insert(transactions).values({
+      txnId:id,accountId:from.id,date,
+      description:'External transfer approved — awaiting external settlement to '+(request.recipientName||'recipient')+' at '+(request.bankName||'external bank'),
+      amount:(-cents/100).toFixed(2),currency:request.currency,category:'Transfer',
+    });
    }
    const [updated]=await tx.update(transferRequests).set({status:decision,adminMessage:message?.trim()||null,reviewedBy:admin.id,reviewedAt:new Date()}).where(eq(transferRequests.id,requestId)).returning();return updated;
   });
