@@ -35,7 +35,7 @@ export default async function handler(req: Request, res: Response) {
     const rows = await db.select().from(transactions)
       .where(eq(transactions.accountId, acct.id))
       .orderBy(desc(transactions.createdAt))
-      .limit(200);
+      .limit(1000);
     txnsByAccount.push(...rows);
   }
 
