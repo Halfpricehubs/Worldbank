@@ -15,7 +15,7 @@ export default function DashboardStatementsPage() {
   const [dateTo, setDateTo] = useState('');
 
   useEffect(() => {
-    fetch('/api/dashboard')
+    fetch('/api/dashboard', { cache: 'no-store' })
       .then((r) => r.json() as Promise<DashboardData>)
       .then((d) => setData(d))
       .catch(() => {});
