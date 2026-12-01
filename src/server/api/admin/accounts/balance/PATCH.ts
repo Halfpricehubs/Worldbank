@@ -1,12 +1,16 @@
 /**
  * PATCH /api/admin/accounts/:accountId/balance
  * Admin: safely update account balances and interest rate.
+ *
+ * A direct balance adjustment is also recorded in the account ledger so the
+ * customer dashboard and the account balance stay in sync.
  */
 import type { Request, Response } from 'express';
 import { db } from '../../../../db/client.js';
-import { bankAccounts } from '../../../../db/schema.js';
+import { bankAccounts, transactions } from '../../../../db/schema.js';
 import { eq } from 'drizzle-orm';
 import { requireAdmin } from '../../../../admin-guard.js';
+import { randomUUID } from 'node:crypto';
 
 function validMoney(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) &&
@@ -43,22 +47,59 @@ export default async function handler(req: Request, res: Response) {
       .where(eq(bankAccounts.id, accountId)).for('update').limit(1);
     if (!account) return { error: 'NOT_FOUND' as const };
 
-    const nextBalance = balance ?? Number(account.balance);
-    const nextAvailable = availableBalance ?? Number(account.availableBalance);
-    if (nextAvailable > nextBalance) return { error: 'AVAILABLE_EXCEEDS_BALANCE' as const };
+    const oldBalanceCents = Math.round(Number(account.balance) * 100);
+    const oldAvailableCents = Math.round(Number(account.availableBalance) * 100);
+    const nextBalanceCents = balance === undefined ? oldBalanceCents : Math.round(balance * 100);
+    const balanceDeltaCents = nextBalanceCents - oldBalanceCents;
+
+    // The admin form sends the existing available balance even when the admin
+    // only edits total balance. Treat an unchanged value as "follow the balance
+    // adjustment" so deposits/withdrawals affect both figures consistently.
+    const suppliedAvailableCents = availableBalance === undefined
+      ? oldAvailableCents
+      : Math.round(availableBalance * 100);
+    const nextAvailableCents = suppliedAvailableCents === oldAvailableCents
+      ? oldAvailableCents + balanceDeltaCents
+      : suppliedAvailableCents;
+
+    if (nextAvailableCents < 0 || nextAvailableCents > nextBalanceCents) {
+      return { error: 'INVALID_AVAILABLE_BALANCE' as const };
+    }
 
     const updates: Record<string, string | null> = {};
-    if (balance !== undefined) updates.balance = balance.toFixed(2);
-    if (availableBalance !== undefined) updates.availableBalance = availableBalance.toFixed(2);
+    if (balance !== undefined) updates.balance = (nextBalanceCents / 100).toFixed(2);
+    if (availableBalance !== undefined || balanceDeltaCents !== 0) {
+      updates.availableBalance = (nextAvailableCents / 100).toFixed(2);
+    }
     if (interestRate !== undefined) updates.interestRate = interestRate === null ? null : String(interestRate);
 
-    await tx.update(bankAccounts).set(updates).where(eq(bankAccounts.id, accountId));
-    return { ok: true as const, balance: nextBalance, availableBalance: nextAvailable };
+    if (Object.keys(updates).length > 0) {
+      await tx.update(bankAccounts).set(updates).where(eq(bankAccounts.id, accountId));
+    }
+
+    if (balanceDeltaCents !== 0) {
+      const credit = balanceDeltaCents > 0;
+      await tx.insert(transactions).values({
+        txnId: `ADJ-${randomUUID().replace(/-/g, '').slice(0, 20).toUpperCase()}`,
+        accountId,
+        date: new Date().toISOString().slice(0, 10),
+        description: credit ? 'Admin balance increase' : 'Admin balance adjustment',
+        amount: (balanceDeltaCents / 100).toFixed(2),
+        currency: account.currency ?? 'USD',
+        category: credit ? 'Deposit' : 'Withdrawal',
+      });
+    }
+
+    return {
+      ok: true as const,
+      balance: nextBalanceCents / 100,
+      availableBalance: nextAvailableCents / 100,
+    };
   });
 
   if (result.error === 'NOT_FOUND') return res.status(404).json({ error: 'Account not found.' });
-  if (result.error === 'AVAILABLE_EXCEEDS_BALANCE') {
-    return res.status(400).json({ error: 'Available balance cannot exceed the account balance.' });
+  if (result.error === 'INVALID_AVAILABLE_BALANCE') {
+    return res.status(400).json({ error: 'Available balance must be non-negative and cannot exceed the account balance.' });
   }
   return res.json(result);
 }
