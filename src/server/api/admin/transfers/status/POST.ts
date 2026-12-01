@@ -24,7 +24,7 @@ export default async function handler(req:Request,res:Response){
     const id='TRF-'+randomUUID().replace(/-/g,'').toUpperCase(),date=new Date().toISOString().slice(0,10);
     await tx.insert(transactions).values([{txnId:id+'-D',accountId:from.id,date,description:'Approved transfer to '+to.label+(request.memo?' — '+request.memo:''),amount:(-cents/100).toFixed(2),currency:request.currency,category:'Transfer'},{txnId:id+'-C',accountId:to.id,date,description:'Approved transfer from '+from.label,amount:(cents/100).toFixed(2),currency:request.currency,category:'Transfer'}]);
    }
-   const [updated]=await tx.update(transferRequests).set({status:decision,adminMessage:message?.trim()||null,reviewedBy:admin.user.id,reviewedAt:new Date()}).where(eq(transferRequests.id,requestId)).returning();return updated;
+   const [updated]=await tx.update(transferRequests).set({status:decision,adminMessage:message?.trim()||null,reviewedBy:admin.id,reviewedAt:new Date()}).where(eq(transferRequests.id,requestId)).returning();return updated;
   });
   return res.json({ok:true,request:result});
  }catch(e){const code=e instanceof Error?e.message:'';if(code==='NOT_FOUND')return res.status(404).json({error:'Transfer request not found.'});if(code==='ALREADY_REVIEWED')return res.status(409).json({error:'This request has already been reviewed.'});if(code==='ACCOUNT_NOT_FOUND')return res.status(409).json({error:'One of the accounts no longer exists.'});if(code==='TRANSFER_RESTRICTED')return res.status(409).json({error:'The source account is currently restricted.'});if(code==='INSUFFICIENT_FUNDS')return res.status(409).json({error:'The source account no longer has sufficient funds.'});throw e;}
