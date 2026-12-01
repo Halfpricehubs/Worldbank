@@ -5,6 +5,9 @@ import { dirname, extname, join } from "node:path";
 import { readFileSync } from "node:fs";
 
 // <api-imports>
+import admin__transfers__get from './api/admin/transfers/GET';
+import admin__transfers__status__post from './api/admin/transfers/status/POST';
+import transfer__requests__get from './api/transfer/requests/GET';
 import admin__email__send__post from "./api/admin/email/send/POST";
 import admin__accounts__balance__patch from "./api/admin/accounts/balance/PATCH";
 import admin__accounts__bills_restriction__patch from "./api/admin/accounts/bills-restriction/PATCH";
@@ -283,6 +286,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // <api-registrations>
+app.get('/api/admin/transfers', admin__transfers__get);
+app.post('/api/admin/transfers/status', admin__transfers__status__post);
+app.get('/api/transfer/requests', transfer__requests__get);
 app.post("/api/admin/email/send", admin__email__send__post);
 app.patch("/api/admin/accounts/:accountId/balance", admin__accounts__balance__patch);
 app.patch("/api/admin/accounts/:accountId/bills-restriction", admin__accounts__bills_restriction__patch);
