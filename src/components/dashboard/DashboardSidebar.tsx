@@ -22,7 +22,7 @@ const navItems: NavItem[] = [
   { label: 'Accounts', href: '/dashboard/accounts', icon: CreditCard },
   { label: 'Transfers', href: '/dashboard/transfers', icon: ArrowLeftRight },
   { label: 'Pay Bills', href: '/dashboard/bills', icon: Receipt },
-  { label: 'Statements', href: '/dashboard/statements', icon: FileText },
+  { label: 'Transaction History', href: '/dashboard/statements', icon: FileText },
   { label: 'Savings Goals', href: '/dashboard/savings', icon: PiggyBank },
   { label: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
