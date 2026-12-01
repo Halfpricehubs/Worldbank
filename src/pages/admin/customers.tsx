@@ -271,10 +271,15 @@ function RestrictionPanel({ account, onDone }: { account: AdminAccount; onDone: 
     const res = await fetch(`/api/admin/accounts/${account.id}/restriction`, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
-    if (res.ok) {
-      setStatus('ok'); setMsg(restrict ? 'Transfers restricted.' : 'Restriction lifted.');
-      onDone(restrict);
-    } else { setStatus('err'); setMsg('Failed to update restriction.'); }
+    const result = await res.json().catch(() => ({})) as { ok?: boolean; restricted?: boolean; error?: string };
+    if (res.ok && result.ok === true && typeof result.restricted === 'boolean') {
+      setStatus('ok');
+      setMsg(result.restricted ? 'Transfers restricted.' : 'Restriction lifted. Transfers are now allowed.');
+      onDone(result.restricted);
+    } else {
+      setStatus('err');
+      setMsg(result.error || 'Failed to update restriction. Please refresh and try again.');
+    }
   };
 
   return (
