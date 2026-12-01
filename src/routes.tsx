@@ -7,6 +7,7 @@ import AdminApplicationsPage from './pages/admin/applications';
 import AdminMessagesPage from './pages/admin/messages';
 import AdminCustomersPage from './pages/admin/customers';
 import AdminEmailPage from './pages/admin/email';
+import AdminTransfersPage from './pages/admin/transfers';
 import DashboardAccountsPage from './pages/dashboard/accounts';
 import DashboardTransfersPage from './pages/dashboard/transfers';
 import DashboardStatementsPage from './pages/dashboard/statements';
@@ -62,6 +63,7 @@ export const routes: RouteObject[] = [
   { path: '/admin/messages', element: <AdminMessagesPage /> },
   { path: '/admin/customers', element: <AdminCustomersPage /> },
   { path: '/admin/email', element: <AdminEmailPage /> },
+  { path: '/admin/transfers', element: <AdminTransfersPage /> },
   {
     id: 'airo-not-found',
     path: '*',
