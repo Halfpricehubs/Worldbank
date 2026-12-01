@@ -119,8 +119,14 @@ export default function DashboardTransfersPage() {
           memo: extMemo,
         }),
       });
-      const json = await res.json() as { ok?: boolean; error?: string; txnId?: string; newBalance?: number };
-      if (!res.ok || !json.ok) { setExtError(json.error ?? 'Transfer failed.'); setExtStep('form'); return; }
+      const json = await res.json() as { ok?: boolean; error?: string; code?: string; txnId?: string; newBalance?: number };
+      if (!res.ok || !json.ok) {
+        setExtError(json.code === 'EXTERNAL_TRANSFER_PROVIDER_NOT_CONFIGURED'
+          ? 'This transfer could not be submitted. No funds were taken.'
+          : (json.error ?? 'Transfer failed.'));
+        setExtStep('form');
+        return;
+      }
       setExtTxnId(json.txnId ?? '');
       if (data && json.newBalance !== undefined) {
         setData({
@@ -430,11 +436,6 @@ export default function DashboardTransfersPage() {
                       </div>
 
                       {extError && <p className="text-xs text-destructive" style={{ fontFamily: 'var(--font-sans)' }}>{extError}</p>}
-                      <div className="rounded-lg p-3" style={{ background: 'hsl(var(--muted) / 0.5)', border: '1px solid hsl(var(--border))' }}>
-                        <p className="text-xs" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
-                          <strong>Processing time:</strong> Domestic wires 1–2 business days · International wires 2–5 business days. Cut-off: 3:00 PM EST on business days.
-                        </p>
-                      </div>
                       <button onClick={handleExtReview} className="w-full py-3 rounded-lg text-sm font-semibold" style={{ background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', fontFamily: 'var(--font-sans)' }}>
                         Review Transfer
                       </button>
