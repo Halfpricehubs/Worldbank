@@ -93,6 +93,8 @@ export default async function handler(req: Request, res: Response) {
           currency: acctCurrency,
           balance: '0.00',
           availableBalance: '0.00',
+          transferRestricted: false,
+          restrictionMessage: null,
         });
       }
 
@@ -107,6 +109,8 @@ export default async function handler(req: Request, res: Response) {
           balance: '0.00',
           availableBalance: '0.00',
           interestRate: '4.75',
+          transferRestricted: false,
+          restrictionMessage: null,
         });
       }
 
