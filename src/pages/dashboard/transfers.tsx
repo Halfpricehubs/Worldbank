@@ -193,18 +193,14 @@ export default function DashboardTransfersPage() {
               </button>
               <button
                 type="button"
-                disabled
-                title="A verified external banking/payment provider is not connected."
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold opacity-50 cursor-not-allowed"
-                style={{ background: 'transparent', color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}
+                onClick={() => { setMode('external'); setExtStep('form'); setExtError(''); }}
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+                style={{ background: mode === 'external' ? 'hsl(var(--primary))' : 'transparent', color: mode === 'external' ? 'hsl(var(--primary-foreground))' : 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}
               >
                 <Globe size={15} />
-                External Bank — unavailable
+                External Bank
               </button>
             </div>
-            <p className="text-xs rounded-lg px-3 py-2" style={{ background: 'hsl(var(--accent) / 0.08)', color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>
-              Transfers between your own accounts are available. External bank wires/ACH are disabled until a verified banking/payment provider is connected; no external transfer will be marked successful or deduct funds before then.
-            </p>
 
             {/* ── INTERNAL TRANSFER ── */}
             {mode === 'internal' && (
