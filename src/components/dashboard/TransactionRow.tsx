@@ -58,7 +58,7 @@ export default function TransactionRow({ transaction }: Props) {
           fontFamily: 'var(--font-sans)',
         }}
       >
-        {isCredit ? '+' : ''}{formatCurrency(transaction.amount)}
+        {isCredit ? '+' : ''}{formatCurrency(transaction.amount, transaction.currency)}
       </p>
     </div>
   );
