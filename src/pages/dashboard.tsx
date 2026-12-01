@@ -8,6 +8,7 @@ import TransactionRow from '@/components/dashboard/TransactionRow';
 import QuickActions from '@/components/dashboard/QuickActions';
 import { type DashboardData, formatCurrency } from '@/lib/dashboard-types';
 import { dashboard } from 'virtual:content';
+import { Link } from 'react-router';
 
 export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
@@ -327,15 +328,24 @@ export default function DashboardPage() {
                         </span>
                       )}
                     </h2>
-                    {activeAccountId && (
-                      <button
-                        onClick={() => setActiveAccountId(null)}
-                        className="text-xs font-medium hover:opacity-70 transition-opacity"
+                    <div className="flex items-center gap-3">
+                      {activeAccountId && (
+                        <button
+                          onClick={() => setActiveAccountId(null)}
+                          className="text-xs font-medium hover:opacity-70 transition-opacity"
+                          style={{ color: 'hsl(var(--accent))', fontFamily: 'var(--font-sans)' }}
+                        >
+                          <span>{dashboard.show_all}</span>
+                        </button>
+                      )}
+                      <Link
+                        to="/dashboard/statements"
+                        className="text-xs font-semibold hover:opacity-70 transition-opacity"
                         style={{ color: 'hsl(var(--accent))', fontFamily: 'var(--font-sans)' }}
                       >
-                        <span>{dashboard.show_all}</span>
-                      </button>
-                    )}
+                        View all
+                      </Link>
+                    </div>
                   </div>
                   <div
                     className="rounded-xl bg-background px-5"
