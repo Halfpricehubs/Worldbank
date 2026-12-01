@@ -13,7 +13,7 @@ const accountTypes = [
 ];
 
 export default function OpenAccountPage() {
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', accountType: '', ssn: '' });
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', accountType: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [applicationId, setApplicationId] = useState('');
 
@@ -126,13 +126,6 @@ export default function OpenAccountPage() {
                         <option value="">Select account type</option>
                         {accountTypes.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                       </select>
-                    </div>
-                    <div>
-                      <label htmlFor="ssn" className="block text-xs font-semibold mb-1.5" style={{ color: 'hsl(var(--foreground))', fontFamily: 'var(--font-sans)' }}>Social Security Number / Tax ID</label>
-                      <input id="ssn" type="password" value={form.ssn} onChange={(e) => setForm({ ...form, ssn: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm rounded border bg-background focus:outline-none focus:ring-2"
-                        style={{ borderColor: 'hsl(var(--border))', fontFamily: 'var(--font-sans)' }} placeholder="XXX-XX-XXXX" required />
-                      <p className="text-xs mt-1" style={{ color: 'hsl(var(--muted-foreground))', fontFamily: 'var(--font-sans)' }}>Your SSN is encrypted and used only for identity verification.</p>
                     </div>
                     {status === 'error' && <p className="text-xs text-destructive" style={{ fontFamily: 'var(--font-sans)' }}>Something went wrong. Please try again or contact support.</p>}
                     <button type="submit" disabled={status === 'loading'}
